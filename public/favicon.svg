@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#0b0f17" />
+  <g fill="#1677ff">
+    <polygon points="8,14 92,14 84,26 16,26" />
+    <polygon points="16,75 84,75 92,87 8,87" />
+  </g>
+  <g fill="#efefef">
+    <path fill-rule="evenodd" d="M18 31h26l4 5v10l-5 4.5 5 4.5v10l-4 5H18V31Zm9 8v7h10v-7H27Zm0 16v7h10v-7H27Z" />
+    <path d="M52 31h9l12 22V31h9v39h-9L61 48v22h-9V31Z" />
+  </g>
+</svg>

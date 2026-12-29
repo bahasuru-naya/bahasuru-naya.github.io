@@ -1,0 +1,6 @@
+name = "bahasuru-about-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173,https://bahasuru-naya.github.io"
