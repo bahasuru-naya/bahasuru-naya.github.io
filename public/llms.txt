@@ -1,0 +1,30 @@
+# Bahasuru Nayanakantha
+
+> Computer Engineering undergraduate at General Sir John Kotelawala Defence University (KDU, '27), published Springer Nature & IEEE AI researcher, and full-stack + embedded systems builder based in Colombo, Sri Lanka.
+
+## Recruiter Snapshot
+- **Availability**: Open to AI/ML Engineering, Full-Stack Software Engineering, Data/Quant Engineering, and Embedded/TinyML internships, freelance contracts, and graduate roles (Colombo, Remote, or Relocation).
+- **Scale & Proof**: 36+ public GitHub repositories, 30+ shipped software/hardware systems, 32+ verified certifications, and 2 peer-reviewed publications.
+- **Contact**: bahasuru.n@gmail.com | [LinkedIn](https://www.linkedin.com/in/bahasuru-nayanakantha) | [GitHub](https://github.com/bahasuru-naya) | [Resume / CV](https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing)
+
+## Peer-Reviewed Publications
+- [A lightweight and explainable conversational AI framework for natural language SQL learning without large language models](https://doi.org/10.1038/s41598-026-70120-5) — *Scientific Reports* (Springer Nature, 2026), DOI: `10.1038/s41598-026-70120-5`.
+- [Enhancing SQL Query Learning Using Chatbot with NLP: A Methodical Review](https://doi.org/10.1109/SLAAI-ICAI68534.2025.11318499) — *IEEE SLAAI-ICAI* (2025), DOI: `10.1109/SLAAI-ICAI68534.2025.11318499`.
+
+## Flagship Engineering Projects
+- [NotePilot](https://github.com/bahasuru-naya/NotePilot): 7-phase agentic personal knowledge platform built with LangGraph, FastAPI, SQLAlchemy 2.0, PostgreSQL/pgvector, React, and TypeScript.
+- [LankaAlpha CSE Quantitative AI](https://github.com/bahasuru-naya/CSE_recommendation): Self-hosted Colombo Stock Exchange quantitative ML platform with 25+ alpha factors, LightGBM, TreeSHAP XAI, and TimescaleDB Medallion pipelines.
+- [3D BLE Motion Capture](https://github.com/bahasuru-naya/Mocap-project): 5-node wireless ESP32 + BMI160 IMU BLE capture synchronized at 20 Hz with MediaPipe pose ground-truth for 3D body pose prediction.
+- [Audio Denoising System](https://github.com/bahasuru-naya/Audio-Denoising-System): U-Net + ResNet101 deep learning speech enhancement achieving 0.0083 validation loss on LibriSpeech Noise Dataset.
+- [Fire Detection IoT with TinyML](https://github.com/bahasuru-naya/Fire-Detection-IoT-TinyML): 0.03 MB quantized TensorFlow Lite model on NodeMCU ESP32 reaching 96.49% edge accuracy on a 6,000-record 6-sensor dataset.
+- [BOC Medallion Data Pipeline Prototype](https://github.com/bahasuru-naya/boc-data-lakehouse-prototype): Containerized Bronze/Silver/Gold data pipeline with Apache Kafka, Trino federated SQL, and Keycloak OAuth.
+- [Sinhala Pensions RAG Chatbot](https://github.com/bahasuru-naya/Sinhala-Chatbot-for-Sri-Lanka-Department-of-Pensions): Sinhala-language RAG assistant using multilingual sentence embeddings, ChromaDB, and local Ollama LLMs.
+
+## Core Technical Stack
+- **Languages**: Python, TypeScript, JavaScript, Kotlin, Java, C++
+- **AI / ML / Agents**: PyTorch, TensorFlow, TFLite, LightGBM, TreeSHAP, LangGraph, ChromaDB, pgvector, Ollama, Rasa, OpenCV, MediaPipe
+- **Full-Stack & Cloud**: React 19, Next.js, FastAPI, Node.js, Express, PostgreSQL, TimescaleDB, MongoDB, Apache Kafka, Trino, Docker, AWS (S3, SQS, Lambda, DynamoDB)
+- **Embedded & Mobile**: ESP32 BLE, Arduino, I2C Sensors, TinyML, Android Studio, Jetpack Compose
+
+## Full Reference
+- [Full Portfolio Specification for AI Assistants](/llms-full.txt)

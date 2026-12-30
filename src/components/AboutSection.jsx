@@ -289,6 +289,23 @@ export default function AboutSection({ onNavigate }) {
         </div>
 
         <div className="qual-box reveal-up">
+          <div className="recruiter-strip">
+            <div className="recruiter-strip__meta">
+              <span className="recruiter-strip__status">
+                <span className="hero__status-dot" aria-hidden="true" />
+                {profile.availabilityStatus}
+              </span>
+              <span className="recruiter-strip__loc">{profile.workModes}</span>
+            </div>
+            <div className="recruiter-strip__roles" aria-label="Target roles">
+              {profile.targetRoles.map((role) => (
+                <span key={role} className="recruiter-strip__role">
+                  {role}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="qual-box__tabs" role="tablist" aria-label="Qualifications">
             {QUAL_KEYS.map((key) => (
               <button

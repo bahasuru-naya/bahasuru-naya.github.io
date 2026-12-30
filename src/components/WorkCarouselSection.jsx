@@ -36,15 +36,18 @@ export default function WorkCarouselSection({ onSelectProject }) {
     const totalY = 122 * (count - 1)
 
     const updateFit = () => {
-      const scale = isMobile() ? 0.68 : Math.min(1, window.innerWidth / 900, window.innerHeight / 828)
+      const mobile = isMobile()
+      const scale = mobile
+        ? Math.min(0.66, Math.max(0.48, (window.innerWidth - 20) / 620))
+        : Math.min(1, window.innerWidth / 900, window.innerHeight / 828)
       fit.style.setProperty('--fit', scale.toFixed(3))
-      fit.style.top = isMobile() ? `${Math.max(0, (window.innerHeight - 828 * scale) / 2)}px` : '0px'
+      fit.style.top = mobile ? `${Math.max(12, (window.innerHeight - 756 * scale) / 2)}px` : '0px'
     }
 
     const updatePose = (progress) => {
       const p = Math.min(1, Math.max(0, progress))
       const rotY = 90 - totalAngle * p
-      const transY = 275 - totalY * p
+      const transY = (isMobile() ? 220 : 275) - totalY * p
       space.style.transform = `perspective(1200px) translate3d(0, ${transY.toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg)`
     }
 

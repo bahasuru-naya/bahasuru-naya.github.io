@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 const CHAT_API_URL = import.meta.env.VITE_CHAT_API_URL?.trim()
 const ChatMarkdown = lazy(() => import('./ChatMarkdown'))
 const SUGGESTED_QUESTIONS = [
+  'Why hire Bahasuru & what roles is he targeting?',
   'What has he built with AI?',
   'Tell me about his research',
   'What is he working on with hardware?',

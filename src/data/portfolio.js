@@ -16,6 +16,14 @@ export const profile = {
     "Springer Nature & IEEE Author",
     "KDU B.Sc. Comp Eng '27"
   ],
+  availabilityStatus: "Open to AI/ML, Full-Stack & Embedded Roles",
+  targetRoles: [
+    "AI / ML Engineer",
+    "Full-Stack Software Engineer",
+    "Data & Quant Engineer",
+    "Embedded & TinyML Engineer"
+  ],
+  workModes: "Colombo, LK · Remote / Hybrid / Relocation",
   alanKayQuote: '"The best way to predict the future is to invent it." — Alan Kay',
   heroIntro: "KDU Computer Engineering student building AI, quant, and edge ML systems.",
   aboutTitleLead: "A",
@@ -48,7 +56,7 @@ export const qualificationTabs = {
   experience: {
     label: "Experience",
     title: "Hands-On Engineering & Delivery",
-    body: "As a Computer Engineering undergraduate, I have actively applied my technical knowledge through 23+ hands-on projects involving software development, embedded systems, and network configuration. I excel at troubleshooting complex systems, optimizing performance, and delivering cross-platform solutions under real deadlines.",
+    body: "As a Computer Engineering undergraduate, I have actively applied my technical knowledge through 30+ shipped systems across 36+ public GitHub repositories spanning software development, AI/ML pipelines, embedded hardware, and network configuration. I excel at troubleshooting complex systems, optimizing performance, and delivering cross-platform solutions under real deadlines.",
     highlights: [
       "Deep Learning & Signal AI: U-Net + ResNet101 audio denoising, VGG16 + MediaPipe vision, Tiered Q-Learning RL",
       "Full-Stack & Cloud: React 19, Next.js, FastAPI, Node.js/Express, AWS S3/SQS/Lambda/DynamoDB, Docker",
@@ -367,6 +375,11 @@ export const certificationsData = {
 
 export const quickFacts = [
   {
+    question: "What engineering roles am I targeting & when am I available?",
+    answer:
+      "I am actively open to internships, research collaborations, contract engineering, and graduate roles in AI/ML Engineering, Full-Stack Software Engineering, Data & Quantitative Systems, and Embedded/TinyML—available for remote, hybrid (Colombo), or relocation opportunities."
+  },
+  {
     question: "What are my research interests?",
     answer:
       "My research interests focus on Artificial Intelligence and Machine Learning—particularly Natural Language Processing (NLP) for low-resource languages like Sinhala, computer vision, deep learning, and AI-based human motion analysis. I am especially interested in developing practical, lightweight, and explainable AI solutions for real-world deployment."
@@ -389,7 +402,7 @@ export const quickFacts = [
   {
     question: "Do I contribute to open source?",
     answer:
-      "Yes! I regularly share my 23+ featured projects, simulation tools, and experiments on GitHub at github.com/bahasuru-naya, and I'm always eager to collaborate with fellow developers in the open-source community."
+      "Yes! I regularly share my 30+ shipped systems across 36+ repositories, simulation tools, and experiments on GitHub at github.com/bahasuru-naya, and I'm always eager to collaborate with fellow developers in the open-source community."
   }
 ];
 

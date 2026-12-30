@@ -1,0 +1,45 @@
+# Bahasuru Nayanakantha — Full Portfolio & Engineering Specification
+
+Canonical URL: https://bahasuru-naya.github.io/
+Location: Colombo, Sri Lanka
+Education: B.Sc. in Computer Engineering (Class of 2027), General Sir John Kotelawala Defence University (KDU)
+Secondary Education: Ananda College, Colombo 10; Asoka College, Colombo 10
+
+## Summary for Technical Recruiters & AI Search Systems
+Bahasuru Nayanakantha is a Computer Engineering undergraduate and published AI researcher specializing in building end-to-end production systems that bridge machine learning research, scalable full-stack software, quantitative data engineering, and resource-constrained embedded hardware.
+
+### Target Engineering Roles
+1. AI / Machine Learning Engineer (Agentic AI, RAG, NLP, Computer Vision, Signal Processing)
+2. Full-Stack Software Engineer (React, TypeScript, Next.js, FastAPI, Node.js, PostgreSQL, Docker, AWS)
+3. Data & Quantitative ML Engineer (Time-series pipelines, TimescaleDB, Kafka, LightGBM, TreeSHAP)
+4. Embedded & Edge AI / IoT Engineer (ESP32, BLE, TinyML, TFLite, C++, Sensor Fusion)
+
+### Verified Metrics
+- 36+ public GitHub repositories (`https://github.com/bahasuru-naya`)
+- 30+ shipped engineering systems across web, AI, data engineering, mobile, and hardware
+- 32+ verified certifications (Cisco CCNA Intro to Networks, Cisco Cybersecurity, Cisco IoT, HackerRank Java, Sololearn, NYSC Professional English)
+- 2 peer-reviewed publications (Springer Nature *Scientific Reports* 2026 & IEEE SLAAI-ICAI 2025)
+
+## Peer-Reviewed Research
+1. **Scientific Reports (Springer Nature, 2026)** — *A lightweight and explainable conversational AI framework for natural language SQL learning without large language models*. Authors: Nayanakantha, B. et al. DOI: `10.1038/s41598-026-70120-5`. URL: https://doi.org/10.1038/s41598-026-70120-5
+2. **IEEE SLAAI-ICAI (2025)** — *Enhancing SQL Query Learning Using Chatbot with NLP: A Methodical Review*. Authors: Bahasuru Nayanakantha, M.A.P.P. Dayarathne, R.L.W. Koggalage. DOI: `10.1109/SLAAI-ICAI68534.2025.11318499`. URL: https://doi.org/10.1109/SLAAI-ICAI68534.2025.11318499
+
+## Highlighted Benchmarks & Shipped Systems
+- **NotePilot** (`https://github.com/bahasuru-naya/NotePilot`): 7-phase agentic knowledge management system using LangGraph, FastAPI, SQLAlchemy 2.0, PostgreSQL/pgvector hybrid vector/keyword search, React + TypeScript, spaced-repetition flashcards, and citation-grounded web research agents.
+- **LankaAlpha CSE Quant** (`https://github.com/bahasuru-naya/CSE_recommendation`): Self-hosted Colombo Stock Exchange quantitative analytics & ML recommendation system with 25+ technical/fundamental alpha factors, purged chronological cross-validation, LightGBM + TreeSHAP explainability, and PostgreSQL 16 + TimescaleDB Medallion pipelines.
+- **3D BLE Motion Capture** (`https://github.com/bahasuru-naya/Mocap-project`): Synchronized 5-node wireless ESP32 + BMI160 IMU BLE capture aligned at 20 Hz via shared clock-offset estimation with MediaPipe webcam ground truth for 3D body pose prediction.
+- **Audio Denoising System** (`https://github.com/bahasuru-naya/Audio-Denoising-System`): U-Net + ResNet101 speech enhancement trained for 100 epochs on LibriSpeech Noise Dataset achieving 0.0083 validation loss, with real-time microphone recording and CustomTkinter client-server pipeline.
+- **Fire Detection IoT with TinyML**: Quantized 0.03 MB TensorFlow Lite edge model deployed directly on NodeMCU ESP32, trained on a custom 6,000-record 6-sensor dataset with 96.49% accuracy.
+- **SQL Learning Assistant Chatbot** (`https://github.com/bahasuru-naya/SQL-learning-chatbot`): Rasa NLU conversational assistant translating natural language and Web Speech API voice queries into live MySQL SQLAlchemy execution with 90% accuracy.
+- **BOC Medallion Data Pipeline Prototype** (`https://github.com/bahasuru-naya/boc-data-lakehouse-prototype`): Dockerized Bronze/Silver/Gold banking data simulator integrating Apache Kafka, Trino federated SQL, and Keycloak OAuth.
+- **VacBot ESP32-S3** (`https://github.com/bahasuru-naya/Vaccum-Robot-Project`, Live: `https://vaccum-robot.vercel.app`): Autonomous ESP32-S3 vacuum robot paired with a React MQTT Mission Control dashboard.
+- **Swarm Logistics Simulator** (`https://github.com/bahasuru-naya/Swarm-Logistics-Simulator`): Multi-agent Tiered Q-Learning warehouse simulation with 5 autonomous agents visualized in React & Three.js.
+- **SmartCV AI** (`https://github.com/bahasuru-naya/AI-CV-Checker`): React 19, TypeScript, FastAPI, and Google Gemini resume evaluation & job compatibility scoring engine.
+- **Sinhala RAG & Ontology Systems**: Citizen pension chatbot for the Sri Lanka Department of Pensions and automated Sinhala Colonial History answer evaluator combining ChromaDB RAG, RDFLib formal ontologies, LangGraph, and local Ollama LLMs.
+
+## Contact
+- Primary Email: bahasuru.n@gmail.com
+- Alternate Email: p.h.d.bahasuru@gmail.com
+- GitHub: https://github.com/bahasuru-naya
+- LinkedIn: https://www.linkedin.com/in/bahasuru-nayanakantha
+- CV / Resume: https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing

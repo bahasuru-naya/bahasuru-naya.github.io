@@ -32,7 +32,11 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
     if (!section || !wrap) return
 
     const updateScale = () => {
-      wrap.style.setProperty('--reel-scale', Math.min(1, window.innerWidth / 1300).toFixed(3))
+      const mobile = window.innerWidth <= 809.98
+      const scale = mobile
+        ? Math.min(1, Math.max(0.44, window.innerWidth / 860))
+        : Math.min(1, window.innerWidth / 1300)
+      wrap.style.setProperty('--reel-scale', scale.toFixed(3))
     }
     updateScale()
     window.addEventListener('resize', updateScale)
@@ -96,8 +100,14 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
         trigger: section,
         start: 'top top',
         end: 'bottom bottom',
-        onUpdate: (self) => renderScroll(self.scroll() - self.start),
-        onRefresh: (self) => renderScroll(self.scroll() - self.start),
+        onUpdate: (self) => {
+          const offset = window.innerWidth <= 809.98 ? self.progress * 2188 : self.scroll() - self.start
+          renderScroll(offset)
+        },
+        onRefresh: (self) => {
+          const offset = window.innerWidth <= 809.98 ? self.progress * 2188 : self.scroll() - self.start
+          renderScroll(offset)
+        },
       })
     }, section)
 

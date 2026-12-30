@@ -206,7 +206,7 @@ export default function App() {
           <div className="page-noise__grain" />
         </div>
 
-        <HeroSection />
+        <HeroSection onNavigate={handleNavigate} />
         <ReelsSection onSelectProject={setSelectedProject} onNavigate={handleNavigate} />
         <AboutSection onNavigate={handleNavigate} />
         <TickerSection />

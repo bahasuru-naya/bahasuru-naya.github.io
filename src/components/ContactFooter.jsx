@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { profile } from '../data/portfolio'
@@ -48,6 +48,17 @@ const STRING_ART_PATHS = [
 export default function ContactFooter() {
   const artRef = useRef(null)
   const footerRef = useRef(null)
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = `mailto:${profile.email}`
+    }
+  }
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -149,6 +160,23 @@ export default function ContactFooter() {
           <a className="contact__alt-email" href={`mailto:${profile.altEmail}`}>
             Alt: {profile.altEmail} ↗
           </a>
+          <div className="contact__cta-row">
+            <button
+              type="button"
+              className="contact__copy-btn"
+              onClick={handleCopyEmail}
+            >
+              {copied ? 'Email Copied ✓' : 'Copy Primary Email'}
+            </button>
+            <a
+              className="contact__cv-cta"
+              href={profile.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download Resume / CV ↗
+            </a>
+          </div>
         </div>
       </div>
 

@@ -31,8 +31,7 @@ export default function CertificationsSection() {
       <div className="certs__head">
         <div>
           <h2 className="certs__title" data-blur-group="">
-            <span className="blur-word">Certi</span>
-            <span className="blur-word">fications</span>
+            <span className="blur-word">Certifications</span>
             <span className="certs__count">({certificationsData.totalCount})</span>
           </h2>
           <p className="certs__sub reveal-up">{certificationsData.summary}</p>

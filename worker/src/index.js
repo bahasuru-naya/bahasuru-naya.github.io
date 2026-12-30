@@ -4,6 +4,7 @@ PORTFOLIO FACTS
 ${JSON.stringify({
   name: 'Bahasuru Nayanakantha',
   role: 'Computer Engineering undergraduate at General Sir John Kotelawala Defence University (KDU), Colombo, Sri Lanka; expected graduation 2027.',
+  availability: 'Open to AI/ML Engineering, Full-Stack Software Engineering, Data/Quant Engineering, and Embedded/TinyML internships, contract work, and graduate roles (remote, hybrid in Colombo, or relocation).',
   focus: ['AI/ML research', 'full-stack engineering', 'data and quantitative systems', 'embedded systems and TinyML', 'mobile app development'],
   highlights: ['36+ public GitHub repositories', '30+ shipped systems', '32+ certifications', 'two published papers'],
   experience: 'Built 23+ hands-on projects across software development, embedded systems, and network configuration. Open to freelance work and collaborations.',
