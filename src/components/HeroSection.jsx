@@ -103,11 +103,6 @@ export default function HeroSection({ onNavigate }) {
             </div>
           </div>
 
-          <div className="hero__availability">
-            <span className="hero__status-dot" aria-hidden="true" />
-            <span>{profile.availabilityStatus}</span>
-          </div>
-
           <div className="hero__badges" aria-label="Verified highlights">
             {profile.heroBadges.map((badge) => (
               <span key={badge} className="hero__badge">

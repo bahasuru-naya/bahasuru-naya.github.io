@@ -16,14 +16,6 @@ export const profile = {
     "Springer Nature & IEEE Author",
     "KDU B.Sc. Comp Eng '27"
   ],
-  availabilityStatus: "Open to AI/ML, Full-Stack & Embedded Roles",
-  targetRoles: [
-    "AI / ML Engineer",
-    "Full-Stack Software Engineer",
-    "Data & Quant Engineer",
-    "Embedded & TinyML Engineer"
-  ],
-  workModes: "Colombo, LK · Remote / Hybrid / Relocation",
   alanKayQuote: '"The best way to predict the future is to invent it." — Alan Kay',
   heroIntro: "KDU Computer Engineering student building AI, quant, and edge ML systems.",
   aboutTitleLead: "A",

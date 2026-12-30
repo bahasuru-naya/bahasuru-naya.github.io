@@ -11,6 +11,18 @@ gsap.registerPlugin(ScrollTrigger)
 
 const clamp01 = (v, min, max) => Math.min(1, Math.max(0, (v - min) / (max - min)))
 const smoothstep = (t) => t * t * (3 - 2 * t)
+const SNOWFLAKE_ANGLES = [0, 60, 120, 180, 240, 300]
+const TILE_CRYSTALS = [
+  { x: 0, y: 0, scale: 1, rot: 0, opacity: 0.7 },
+  { x: 240, y: 0, scale: 1, rot: 0, opacity: 0.7 },
+  { x: 0, y: 208, scale: 1, rot: 0, opacity: 0.7 },
+  { x: 240, y: 208, scale: 1, rot: 0, opacity: 0.7 },
+  { x: 120, y: 104, scale: 0.92, rot: 30, opacity: 0.85 },
+  { x: 120, y: 0, scale: 0.44, rot: 15, opacity: 0.48 },
+  { x: 120, y: 208, scale: 0.44, rot: 15, opacity: 0.48 },
+  { x: 0, y: 104, scale: 0.44, rot: 15, opacity: 0.48 },
+  { x: 240, y: 104, scale: 0.44, rot: 15, opacity: 0.48 },
+]
 
 export default function ReelsSection({ onSelectProject, onNavigate }) {
   const sectionRef = useRef(null)
@@ -122,6 +134,86 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
   return (
     <section ref={sectionRef} className="reels" aria-label="Selected engineering showcase">
       <div className="reels__sticky">
+        <svg
+          className="reels__bg-svg"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <g id="tileSnowflake">
+              <polygon
+                points="0,-13 11.3,-6.5 11.3,6.5 0,13 -11.3,6.5 -11.3,-6.5"
+                strokeOpacity="0.45"
+              />
+              {SNOWFLAKE_ANGLES.map((deg) => (
+                <g key={deg} transform={`rotate(${deg})`}>
+                  <line x1="0" y1="-6" x2="0" y2="-56" />
+                  <path d="M0 -21 L-8 -29 M0 -21 L8 -29" />
+                  <path d="M0 -34 L-14 -48 M0 -34 L14 -48" />
+                  <path d="M0 -46 L-7 -53 M0 -46 L7 -53" />
+                  <circle cx="0" cy="-58" r="1.4" fill="#9ee4ff" fillOpacity="0.6" stroke="none" />
+                </g>
+              ))}
+            </g>
+
+            <pattern
+              id="reelsSnowTile"
+              width="240"
+              height="208"
+              patternUnits="userSpaceOnUse"
+              patternTransform="scale(0.85)"
+            >
+              <g
+                fill="none"
+                stroke="#4d94ff"
+                strokeOpacity="0.1"
+                strokeWidth="0.7"
+                strokeDasharray="3 6"
+              >
+                <line x1="0" y1="0" x2="240" y2="208" />
+                <line x1="240" y1="0" x2="0" y2="208" />
+                <line x1="0" y1="104" x2="240" y2="104" />
+              </g>
+              <g
+                fill="none"
+                stroke="#6ec6ff"
+                strokeOpacity="0.34"
+                strokeWidth="1.05"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {TILE_CRYSTALS.map((c, idx) => (
+                  <use
+                    key={idx}
+                    href="#tileSnowflake"
+                    transform={`translate(${c.x} ${c.y}) rotate(${c.rot}) scale(${c.scale})`}
+                    opacity={c.opacity}
+                  />
+                ))}
+              </g>
+            </pattern>
+
+            <radialGradient id="reelsPortalGlow" cx="50%" cy="50%" r="62%">
+              <stop offset="0%" stopColor="#00b4ff" stopOpacity="0.22" />
+              <stop offset="34%" stopColor="#1677ff" stopOpacity="0.2" />
+              <stop offset="72%" stopColor="#0b152b" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#0b0f17" stopOpacity="0.88" />
+            </radialGradient>
+
+            <radialGradient id="reelsCenterReadability" cx="50%" cy="50%" r="36%">
+              <stop offset="0%" stopColor="#0b0f17" stopOpacity="0.52" />
+              <stop offset="65%" stopColor="#0b0f17" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#0b0f17" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect width="1440" height="900" fill="#0b0f17" />
+          <rect width="1440" height="900" fill="url(#reelsSnowTile)" />
+          <rect width="1440" height="900" fill="url(#reelsPortalGlow)" />
+          <rect width="1440" height="900" fill="url(#reelsCenterReadability)" />
+        </svg>
+
         <div ref={wrapRef} className="reels__wrap">
           {reelNodes.map((node, idx) => {
             const proj = allProjects.find((p) => p.id === node.projectId)

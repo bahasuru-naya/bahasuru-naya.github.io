@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { allProjects } from '../data/projects'
 import { technicalBenchmarks } from '../data/portfolio'
 
@@ -6,6 +6,7 @@ export default function BenchmarksSection({ onSelectProject }) {
   const slidesRef = useRef(null)
   const trackRef = useRef(null)
   const viewportRef = useRef(null)
+  const [mobileIdx, setMobileIdx] = useState(0)
 
   const repeatedBenchmarks = [...technicalBenchmarks, ...technicalBenchmarks, ...technicalBenchmarks]
   const n = technicalBenchmarks.length
@@ -20,6 +21,7 @@ export default function BenchmarksSection({ onSelectProject }) {
     let startX = null
     let dragOffset = 0
     let wasDragged = false
+    let pauseTimer = null
 
     const isDesktop = () => window.innerWidth >= 1200
 
@@ -28,7 +30,28 @@ export default function BenchmarksSection({ onSelectProject }) {
       track.style.transform = isDesktop() ? `translateX(${-currentIdx * 370 + dragOffset}px)` : ''
     }
 
+    const getMobileStep = () => {
+      const card = viewport?.querySelector('.tm__card:not([aria-hidden="true"])')
+      if (!card || !track) return 312
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '12') || 12
+      return card.offsetWidth + gap
+    }
+
+    const scrollMobileBy = (delta) => {
+      if (!viewport) return
+      const step = getMobileStep()
+      const maxLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth)
+      let target = viewport.scrollLeft + delta * step
+      if (target < -4) target = maxLeft
+      else if (target > maxLeft + 4) target = 0
+      viewport.scrollTo({ left: Math.max(0, Math.min(maxLeft, target)), behavior: 'smooth' })
+    }
+
     const stepBy = (delta) => {
+      if (!isDesktop()) {
+        scrollMobileBy(delta)
+        return
+      }
       currentIdx += delta
       dragOffset = 0
       applyTransform(true)
@@ -67,6 +90,13 @@ export default function BenchmarksSection({ onSelectProject }) {
       stepBy(delta)
     }
 
+    const onViewportScroll = () => {
+      if (!viewport || isDesktop()) return
+      const step = getMobileStep()
+      const idx = Math.max(0, Math.min(n - 1, Math.round(viewport.scrollLeft / step)))
+      setMobileIdx(idx)
+    }
+
     const onResize = () => applyTransform(false)
 
     track.addEventListener('transitionend', onTransitionEnd)
@@ -74,14 +104,15 @@ export default function BenchmarksSection({ onSelectProject }) {
     track.addEventListener('pointermove', onPointerMove)
     track.addEventListener('pointerup', onPointerUp)
     track.addEventListener('pointercancel', onPointerUp)
+    viewport?.addEventListener('scroll', onViewportScroll, { passive: true })
     window.addEventListener('resize', onResize)
 
-    const prevBtn = slides.querySelector('.tm__arrow--prev')
-    const nextBtn = slides.querySelector('.tm__arrow--next')
+    const prevBtns = slides.querySelectorAll('.tm__arrow--prev, .bench-nav__btn--prev')
+    const nextBtns = slides.querySelectorAll('.tm__arrow--next, .bench-nav__btn--next')
     const onPrev = () => stepBy(-1)
     const onNext = () => stepBy(1)
-    prevBtn?.addEventListener('click', onPrev)
-    nextBtn?.addEventListener('click', onNext)
+    prevBtns.forEach((btn) => btn.addEventListener('click', onPrev))
+    nextBtns.forEach((btn) => btn.addEventListener('click', onNext))
 
     applyTransform(false)
 
@@ -90,37 +121,50 @@ export default function BenchmarksSection({ onSelectProject }) {
       let paused = false
       const pause = () => {
         paused = true
+        if (pauseTimer) clearTimeout(pauseTimer)
       }
       const resume = () => {
-        setTimeout(() => {
+        if (pauseTimer) clearTimeout(pauseTimer)
+        pauseTimer = setTimeout(() => {
           paused = false
-        }, 4000)
+        }, 5000)
       }
       viewport.addEventListener('touchstart', pause, { passive: true })
       viewport.addEventListener('touchend', resume, { passive: true })
+      viewport.addEventListener('pointerdown', pause, { passive: true })
       mobileTimer = window.setInterval(() => {
         if (paused || isDesktop()) return
-        const card = viewport.querySelector('.tm__card:not([aria-hidden="true"])')
-        if (!card) return
-        const step = card.offsetWidth + 4
-        const maxLeft = viewport.scrollWidth - viewport.clientWidth - 2
-        viewport.scrollTo({
-          left: viewport.scrollLeft >= maxLeft ? 0 : viewport.scrollLeft + step,
-          behavior: 'smooth',
-        })
-      }, 5000)
+        scrollMobileBy(1)
+      }, 6000)
+
+      return () => {
+        if (mobileTimer) clearInterval(mobileTimer)
+        if (pauseTimer) clearTimeout(pauseTimer)
+        viewport.removeEventListener('touchstart', pause)
+        viewport.removeEventListener('touchend', resume)
+        viewport.removeEventListener('pointerdown', pause)
+        track.removeEventListener('transitionend', onTransitionEnd)
+        track.removeEventListener('pointerdown', onPointerDown)
+        track.removeEventListener('pointermove', onPointerMove)
+        track.removeEventListener('pointerup', onPointerUp)
+        track.removeEventListener('pointercancel', onPointerUp)
+        viewport.removeEventListener('scroll', onViewportScroll)
+        window.removeEventListener('resize', onResize)
+        prevBtns.forEach((btn) => btn.removeEventListener('click', onPrev))
+        nextBtns.forEach((btn) => btn.removeEventListener('click', onNext))
+      }
     }
 
     return () => {
-      if (mobileTimer) clearInterval(mobileTimer)
       track.removeEventListener('transitionend', onTransitionEnd)
       track.removeEventListener('pointerdown', onPointerDown)
       track.removeEventListener('pointermove', onPointerMove)
       track.removeEventListener('pointerup', onPointerUp)
       track.removeEventListener('pointercancel', onPointerUp)
+      viewport?.removeEventListener('scroll', onViewportScroll)
       window.removeEventListener('resize', onResize)
-      prevBtn?.removeEventListener('click', onPrev)
-      nextBtn?.removeEventListener('click', onNext)
+      prevBtns.forEach((btn) => btn.removeEventListener('click', onPrev))
+      nextBtns.forEach((btn) => btn.removeEventListener('click', onNext))
     }
   }, [n])
 
@@ -205,6 +249,26 @@ export default function BenchmarksSection({ onSelectProject }) {
             />
           </svg>
         </button>
+
+        <div className="bench-nav">
+          <button
+            className="bench-nav__btn bench-nav__btn--prev"
+            type="button"
+            aria-label="Previous benchmark"
+          >
+            ←
+          </button>
+          <span className="bench-nav__meta">
+            Swipe · {String(mobileIdx + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+          </span>
+          <button
+            className="bench-nav__btn bench-nav__btn--next"
+            type="button"
+            aria-label="Next benchmark"
+          >
+            →
+          </button>
+        </div>
       </div>
     </section>
   )
