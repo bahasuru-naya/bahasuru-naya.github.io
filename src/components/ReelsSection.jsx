@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { allProjects } from '../data/projects'
 import { reelNodes } from '../data/portfolio'
 import GridMotion from './GridMotion'
-
-const TechText = lazy(() => import('./TechText'))
+import TechText from './TechText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,7 +33,10 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
   const rightRef = useRef(null)
   const featureRef = useRef(null)
   const techWrapRef = useRef(null)
+  const techActiveRef = useRef(false)
+  const gridActiveRef = useRef(false)
   const [techActive, setTechActive] = useState(false)
+  const [gridActive, setGridActive] = useState(false)
 
   const featuredProject = allProjects[0]
 
@@ -54,6 +56,7 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
     window.addEventListener('resize', updateScale)
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      techActiveRef.current = true
       setTechActive(true)
       return () => window.removeEventListener('resize', updateScale)
     }
@@ -82,8 +85,8 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
       if (leftRef.current) leftRef.current.style.transform = `translate3d(${-splitX}px, 0, 0)`
       if (rightRef.current) rightRef.current.style.transform = `translate3d(${splitX}px, 0, 0)`
 
-      const featIn = clamp01(e, 320, 1240)
-      const transitionT = smoothstep(clamp01(e, 1480, 1980))
+      const featIn = clamp01(e, 300, 1140)
+      const transitionT = smoothstep(clamp01(e, 1300, 1700))
 
       if (featureRef.current) {
         const featOpacity = (featIn > 0.01 ? 1 : 0) * (1 - transitionT)
@@ -94,16 +97,24 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
         featureRef.current.style.opacity = featOpacity.toFixed(3)
         featureRef.current.style.pointerEvents = featOpacity > 0.2 ? 'auto' : 'none'
         featureRef.current.style.transform = `translate3d(0, ${featY.toFixed(1)}px, 0) scale(${featScale.toFixed(4)}) rotate(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`
+        const shouldRunGrid = featOpacity > 0.02
+        if (shouldRunGrid !== gridActiveRef.current) {
+          gridActiveRef.current = shouldRunGrid
+          setGridActive(shouldRunGrid)
+        }
       }
 
       if (techWrapRef.current) {
-        const techOpacity = smoothstep(clamp01(e, 1580, 2040))
+        const techOpacity = smoothstep(clamp01(e, 1360, 1740))
         const techScale = 0.94 + 0.06 * techOpacity
-        const techY = 32 * (1 - techOpacity)
+        const techY = 24 * (1 - techOpacity)
         techWrapRef.current.style.opacity = techOpacity.toFixed(3)
         techWrapRef.current.style.pointerEvents = techOpacity > 0.35 ? 'auto' : 'none'
         techWrapRef.current.style.transform = `translate3d(0, ${techY.toFixed(1)}px, 0) scale(${techScale.toFixed(4)})`
-        if (techOpacity > 0.12) setTechActive(true)
+        if (techOpacity > 0.05 && !techActiveRef.current) {
+          techActiveRef.current = true
+          setTechActive(true)
+        }
       }
     }
 
@@ -236,7 +247,7 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
                 onClick={() => onSelectProject(proj)}
                 aria-label={`Inspect ${proj.title}`}
               >
-                <img src={proj.image} alt={proj.title} loading="lazy" />
+                <img src={proj.image} alt={proj.title} loading="eager" decoding="async" />
                 <span className="reels__item-tag">{proj.title.split(' - ')[0].split(' – ')[0]}</span>
               </button>
             )
@@ -281,43 +292,40 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
             dim={0.35}
             fade={0.5}
             grayscale={false}
+            active={gridActive}
           />
         </button>
 
         <div ref={techWrapRef} className="reels__techtext" style={{ opacity: 0, pointerEvents: 'none' }}>
           <div className="reels__techtext-stage">
-            {techActive && (
-              <Suspense fallback={null}>
-                <TechText
-                  text="BUILT TO SHIP"
-                  fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
-                  fontWeight={700}
-                  fontSize={140}
-                  reveal="letter"
-                  dashLength={4}
-                  dashGap={2}
-                  specks={15}
-                  intro="metrics"
-                  introDuration={1.6}
-                  clickKick
-                  guides
-                  letterSpacing={-0.04}
-                  color="#eef4ff"
-                  accentColor="#3b82f6"
-                  reach={200}
-                  softness={0.7}
-                  lineStyle="dashed"
-                  strokeWidth={1.5}
-                  speed={1}
-                  bounce={0.4}
-                  selection
-                  labels
-                  align="center"
-                  draggable
-                  sweep
-                />
-              </Suspense>
-            )}
+            <TechText
+              text="BUILT TO SHIP"
+              fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              fontWeight={700}
+              fontSize={140}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro={techActive ? 'metrics' : 'none'}
+              introDuration={0.65}
+              clickKick
+              guides
+              letterSpacing={-0.04}
+              color="#eef4ff"
+              accentColor="#3b82f6"
+              reach={200}
+              softness={0.7}
+              lineStyle="dashed"
+              strokeWidth={1.5}
+              speed={1.85}
+              bounce={0.4}
+              selection
+              labels
+              align="center"
+              draggable
+              sweep
+            />
           </div>
           <p className="reels__techtext-sub">
             AI · Full-Stack Web · Embedded TinyML — hover, click, or drag any letter

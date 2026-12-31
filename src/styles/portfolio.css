@@ -47,6 +47,65 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 119, 255, 0.72) var(--bg-deep);
+}
+
+/* Custom Theme-Matched Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+  border-left: 1px solid rgba(154, 184, 235, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-bright) 100%);
+  border-radius: 999px;
+  border: 2px solid var(--bg-deep);
+  background-clip: padding-box;
+  box-shadow: 0 0 10px rgba(0, 180, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #38bdf8 100%);
+  border: 1.5px solid var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-bright);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-deep);
+}
+
+.opm__body::-webkit-scrollbar,
+.menu::-webkit-scrollbar,
+.about-chat__transcript::-webkit-scrollbar,
+.about-chat__table-wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.opm__body::-webkit-scrollbar-track,
+.menu::-webkit-scrollbar-track,
+.about-chat__transcript::-webkit-scrollbar-track,
+.about-chat__table-wrap::-webkit-scrollbar-track {
+  background: rgba(6, 9, 16, 0.65);
+  border-radius: 999px;
+}
+
+.opm__body::-webkit-scrollbar-thumb,
+.menu::-webkit-scrollbar-thumb,
+.about-chat__transcript::-webkit-scrollbar-thumb,
+.about-chat__table-wrap::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(22, 119, 255, 0.78) 0%, rgba(0, 180, 255, 0.85) 100%);
+  border-radius: 999px;
+  border: 1px solid rgba(6, 9, 16, 0.8);
 }
 
 html.lenis,
@@ -137,11 +196,12 @@ main {
 .page-noise {
   z-index: 1;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.24;
   mix-blend-mode: soft-light;
   background: linear-gradient(323deg, #16223880 -3%, #0609109c 107%);
-  position: absolute;
+  position: fixed;
   inset: 0;
+  contain: strict;
 }
 
 .page-noise__grain {
@@ -2531,7 +2591,7 @@ main {
 
 .opm__body {
   scrollbar-width: thin;
-  scrollbar-color: #333 transparent;
+  scrollbar-color: rgba(22, 119, 255, 0.72) rgba(6, 9, 16, 0.65);
   min-height: 0;
   overflow-y: auto;
   padding-right: 6px;
@@ -5280,7 +5340,7 @@ html.is-preloading body {
   gap: 13px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: rgba(142, 160, 189, 0.35) transparent;
+  scrollbar-color: rgba(22, 119, 255, 0.72) rgba(6, 9, 16, 0.65);
   scrollbar-width: thin;
 }
 
@@ -5382,7 +5442,7 @@ html.is-preloading body {
   overscroll-behavior-x: contain;
   border: 1px solid var(--chat-line);
   border-radius: 8px;
-  scrollbar-color: rgba(142, 160, 189, 0.35) transparent;
+  scrollbar-color: rgba(22, 119, 255, 0.72) rgba(6, 9, 16, 0.65);
   scrollbar-width: thin;
 }
 

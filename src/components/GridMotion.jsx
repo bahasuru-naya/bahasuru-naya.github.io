@@ -16,6 +16,7 @@ export default function GridMotion({
   dim = 0.35,
   fade = 0.5,
   grayscale = false,
+  active = true,
 }) {
   const gridRef = useRef(null)
   const safeRows = Math.max(1, Math.round(rows))
@@ -68,13 +69,20 @@ export default function GridMotion({
     const grid = gridRef.current
     if (!grid) return undefined
 
+    let inView = false
+    const sync = () => {
+      grid.dataset.visible = String(inView && active)
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
-      grid.dataset.visible = String(entry.isIntersecting)
+      inView = entry.isIntersecting
+      sync()
     })
     observer.observe(grid)
+    sync()
 
     return () => observer.disconnect()
-  }, [])
+  }, [active])
 
   const style = {
     '--grid-rows': safeRows,
@@ -106,6 +114,8 @@ export default function GridMotion({
                         src={item}
                         alt=""
                         draggable="false"
+                        loading="eager"
+                        decoding="async"
                         style={{
                           objectPosition: `${cards.length > 1 ? ((index % cards.length) / (cards.length - 1)) * 100 : 50}% 50%`,
                         }}

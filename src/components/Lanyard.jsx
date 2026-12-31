@@ -1259,7 +1259,7 @@ const Lanyard = ({
         visible = entry.isIntersecting;
         if (visible) start();
       },
-      { threshold: 0.25, rootMargin: '-24px 0px -24px 0px' },
+      { threshold: 0.12 },
     );
     intersectionObserver.observe(container);
     const onVisibility = () => {

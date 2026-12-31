@@ -8,7 +8,7 @@ const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 const FALLOFF_STEPS = 8;
 const SPRING = 320;
 const INHERIT = /^(currentcolor|inherit)$/i;
-const INTRO_DELAY = 0.15;
+const INTRO_DELAY = 0.02;
 const KICK_DECAY = 0.62;
 
 const approach = (current, target, dt, seconds) => current + (target - current) * (1 - Math.exp(-dt / seconds));

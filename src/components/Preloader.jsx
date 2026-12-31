@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import BnLogo from './BnLogo'
+import { warmAllPortfolioAssets } from '../utils/preloadAssets'
 
 export default function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0)
@@ -8,6 +9,8 @@ export default function Preloader({ onComplete }) {
   const [done, setDone] = useState(false)
 
   useEffect(() => {
+    const assetsReady = warmAllPortfolioAssets()
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion) {
       setDone(true)
@@ -19,21 +22,37 @@ export default function Preloader({ onComplete }) {
     window.__lenis?.stop()
 
     let rafId = 0
-    let pageReady = document.readyState === 'complete'
+    let pageReady = false
+    let assetsDone = false
+    let windowLoaded = document.readyState === 'complete'
     const start = performance.now()
-    const minDuration = 950
+    const minDuration = 850
 
-    const markReady = () => {
-      pageReady = true
+    const tryMarkReady = () => {
+      if (windowLoaded && assetsDone) pageReady = true
     }
 
-    if (!pageReady) {
-      window.addEventListener('load', markReady, { once: true })
+    assetsReady.then(() => {
+      assetsDone = true
+      tryMarkReady()
+    })
+
+    if (!windowLoaded) {
+      window.addEventListener(
+        'load',
+        () => {
+          windowLoaded = true
+          tryMarkReady()
+        },
+        { once: true },
+      )
     }
-    document.fonts?.ready.then(markReady).catch(() => {})
+    document.fonts?.ready.catch(() => {})
 
     // Fallback ceiling so slow external CDNs never stall preloader
-    const safetyTimer = window.setTimeout(markReady, 1600)
+    const safetyTimer = window.setTimeout(() => {
+      pageReady = true
+    }, 2400)
 
     const tick = (now) => {
       const elapsed = now - start
@@ -72,7 +91,6 @@ export default function Preloader({ onComplete }) {
     return () => {
       cancelAnimationFrame(rafId)
       clearTimeout(safetyTimer)
-      window.removeEventListener('load', markReady)
       document.documentElement.classList.remove('is-preloading')
       window.__lenis?.start()
     }

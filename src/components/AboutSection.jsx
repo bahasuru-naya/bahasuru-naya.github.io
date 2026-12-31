@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lanyard from './Lanyard'
 import { profile, qualificationTabs, statsData } from '../data/portfolio'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -20,46 +21,6 @@ export default function AboutSection({ onNavigate }) {
   const [activeQual, setActiveQual] = useState('experience')
 
   const words = useMemo(() => profile.quote.split(' '), [])
-
-  const [LanyardComponent, setLanyardComponent] = useState(null)
-  const [lanyardReady, setLanyardReady] = useState(false)
-
-  useEffect(() => {
-    const photo = photoRef.current
-    if (!photo) return undefined
-
-    let cancelled = false
-    // Prefetch Lanyard/Three chunk silently as user approaches About
-    const prefetchObserver = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
-        prefetchObserver.disconnect()
-        import('./Lanyard').then(({ default: Lanyard }) => {
-          if (!cancelled) setLanyardComponent(() => Lanyard)
-        })
-      },
-      { rootMargin: '420px 0px' },
-    )
-    prefetchObserver.observe(photo)
-
-    // Only mount & trigger the drop physics once the ID card container itself is scrolled into view
-    const mountObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.3)) {
-          setLanyardReady(true)
-          mountObserver.disconnect()
-        }
-      },
-      { threshold: [0.3, 0.5], rootMargin: '-48px 0px -48px 0px' },
-    )
-    mountObserver.observe(photo)
-
-    return () => {
-      cancelled = true
-      prefetchObserver.disconnect()
-      mountObserver.disconnect()
-    }
-  }, [])
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -169,31 +130,27 @@ export default function AboutSection({ onNavigate }) {
 
         <div className="about__body">
           <div ref={photoRef} className="about__photo" aria-hidden="true">
-            {lanyardReady && LanyardComponent ? (
-              <LanyardComponent
-                frontImage="/assets/myid1.png"
-                backImage="/assets/myid2.png"
-                imageFit="cover"
-                cardColor="#101624"
-                orientation="portrait"
-                finish="glossy"
-                cornerRadius={0.3}
-                size={0.68}
-                anchor="center"
-                strapLength={0.5}
-                strapColor="#101624"
-                strapWidth={0.65}
-                metal="silver"
-                gravity={1}
-                damping={0.58}
-                elasticity={0.45}
-                breeze={0.24}
-                interactive
-                intro
-              />
-            ) : (
-              <div className="about__photo-placeholder" />
-            )}
+            <Lanyard
+              frontImage="/assets/myid1.png"
+              backImage="/assets/myid2.png"
+              imageFit="cover"
+              cardColor="#101624"
+              orientation="portrait"
+              finish="glossy"
+              cornerRadius={0.3}
+              size={0.68}
+              anchor="center"
+              strapLength={0.5}
+              strapColor="#101624"
+              strapWidth={0.65}
+              metal="silver"
+              gravity={1}
+              damping={0.58}
+              elasticity={0.45}
+              breeze={0.24}
+              interactive
+              intro
+            />
             <span className="about__photo-hint">3D Physics Pass · Drag or Click to Flip</span>
           </div>
 

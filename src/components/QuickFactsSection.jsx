@@ -56,7 +56,8 @@ export default function QuickFactsSection() {
               ref={faqImgRef}
               src="/image/quick_facts.jpg"
               alt="Blue holographic network and knowledge cube"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </div>
 

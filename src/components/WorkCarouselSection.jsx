@@ -1,9 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import LightPillar from './LightPillar'
 import { allProjects, featuredIds } from '../data/projects'
-
-const LightPillar = lazy(() => import('./LightPillar'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -91,30 +90,28 @@ export default function WorkCarouselSection({ onSelectProject }) {
 
       <div ref={carouselRef} className="carousel" data-n={featuredProjects.length} style={{ '--scroll': '560px' }}>
         <div className="carousel__sticky">
-          <Suspense fallback={null}>
-            <LightPillar
-              topColor="#1677ff"
-              bottomColor="#007cf0"
-              intensity={1}
-              glowAmount={0.0025}
-              bloom={0.5}
-              pillarWidth={1.5}
-              pillarHeight={0.1}
-              pillarRotation={180}
-              rotationSpeed={0.3}
-              interactive={false}
-              clickPulse
-              intro
-              quality={pillarQuality}
-              mixBlendMode="screen"
-              twist={0.4}
-              detail={4}
-              flow={2}
-              noiseIntensity={0.85}
-              fade={0}
-              lightMode={false}
-            />
-          </Suspense>
+          <LightPillar
+            topColor="#1677ff"
+            bottomColor="#007cf0"
+            intensity={1}
+            glowAmount={0.0025}
+            bloom={0.5}
+            pillarWidth={1.5}
+            pillarHeight={0.1}
+            pillarRotation={180}
+            rotationSpeed={0.3}
+            interactive={false}
+            clickPulse
+            intro
+            quality={pillarQuality}
+            mixBlendMode="screen"
+            twist={0.4}
+            detail={pillarQuality === 'medium' ? 3 : 4}
+            flow={2}
+            noiseIntensity={0.85}
+            fade={0}
+            lightMode={false}
+          />
 
           <div ref={fitRef} className="carousel__fit">
             <div ref={spaceRef} className="carousel__space">
@@ -134,7 +131,7 @@ export default function WorkCarouselSection({ onSelectProject }) {
                     aria-label={`${project.title} — ${project.description}`}
                   >
                     <div className="card__media">
-                      <img src={project.image} alt={project.title} loading="lazy" />
+                      <img src={project.image} alt={project.title} loading="eager" decoding="async" />
                     </div>
                     <div className="card__info" aria-hidden="true">
                       <span className="card__glow card__glow--1" />
