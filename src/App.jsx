@@ -68,55 +68,89 @@ export default function App() {
         })
       }
 
-      gsap.utils.toArray('.reveal-up').forEach((el) => {
-        gsap.to(el, {
+      const revealTargets = gsap.utils
+        .toArray('.reveal-up')
+        .filter((el) => !el.matches('.expertise-card, .stack-card, .publication, .about-stat, .faq-item'))
+
+      const revealBatch = (batch) => {
+        const pending = batch.filter((el) => !el.classList.contains('is-revealed'))
+        if (!pending.length) return
+        gsap.to(pending, {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.7,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true,
+          stagger: 0.04,
+          onComplete: () => {
+            pending.forEach((el) => el.classList.add('is-revealed'))
+            gsap.set(pending, { clearProps: 'transform,opacity' })
           },
         })
-      })
+      }
+
+      if (revealTargets.length) {
+        ScrollTrigger.batch(revealTargets, {
+          start: 'top 92%',
+          once: true,
+          onEnter: revealBatch,
+          onEnterBack: revealBatch,
+        })
+      }
+
+      const cardBatchReveal = (batch) => {
+        const pending = batch.filter((el) => !el.dataset.revealed)
+        if (!pending.length) return
+        pending.forEach((el) => {
+          el.dataset.revealed = '1'
+        })
+        gsap.fromTo(
+          pending,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.68,
+            ease: 'power3.out',
+            stagger: 0.07,
+            clearProps: 'transform,opacity',
+          },
+        )
+      }
 
       ScrollTrigger.batch(
-        '.expertise-card, .skill-stack-card, .publication, .about-stat, .faq-item',
+        '.expertise-card, .stack-card, .publication, .about-stat, .faq-item',
         {
           start: 'top 92%',
           once: true,
-          onEnter: (batch) => {
-            gsap.fromTo(
-              batch,
-              { y: 26, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.72,
-                ease: 'power3.out',
-                stagger: 0.08,
-                clearProps: 'transform,opacity',
-              },
-            )
-          },
+          onEnter: cardBatchReveal,
+          onEnterBack: cardBatchReveal,
         },
       )
 
       gsap.utils.toArray('[data-blur-group]').forEach((group) => {
-        gsap.to(group.querySelectorAll('.blur-word'), {
-          opacity: 1,
-          filter: 'blur(0px)',
-          y: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: group,
-            start: 'top 88%',
-            once: true,
-          },
+        const words = group.querySelectorAll('.blur-word')
+        const revealBlur = () => {
+          if (group.dataset.revealed) return
+          group.dataset.revealed = '1'
+          gsap.to(words, {
+            opacity: 1,
+            filter: 'blur(0px)',
+            y: 0,
+            duration: 0.78,
+            ease: 'power3.out',
+            stagger: 0.07,
+            onComplete: () => {
+              words.forEach((w) => w.classList.add('is-revealed'))
+              gsap.set(words, { clearProps: 'filter,transform,opacity' })
+            },
+          })
+        }
+        ScrollTrigger.create({
+          trigger: group,
+          start: 'top 90%',
+          once: true,
+          onEnter: revealBlur,
+          onEnterBack: revealBlur,
         })
       })
 
@@ -162,17 +196,22 @@ export default function App() {
       })
     }, mainRef)
 
+    let active = true
     let resizeTimer = null
-    const ro = new ResizeObserver(() => {
+    const refreshScroll = () => {
       clearTimeout(resizeTimer)
       resizeTimer = setTimeout(() => {
+        if (!active) return
         lenis.resize()
         ScrollTrigger.refresh()
       }, 160)
-    })
+    }
+    const ro = new ResizeObserver(refreshScroll)
     if (mainRef.current) ro.observe(mainRef.current)
+    document.fonts?.ready.then(refreshScroll).catch(() => {})
 
     return () => {
+      active = false
       clearTimeout(resizeTimer)
       ro.disconnect()
       scrambleRafs.forEach((id) => cancelAnimationFrame(id))

@@ -68,10 +68,21 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
         const el = itemRefs.current[idx]
         if (!el) return
         const z = Math.min(1040, Math.max(0, e - 40) * node.k * 1.32)
+        if (z >= 1010) {
+          if (el.dataset.hidden !== '1') {
+            el.dataset.hidden = '1'
+            el.style.opacity = '0'
+            el.style.visibility = 'hidden'
+          }
+          return
+        }
+        if (el.dataset.hidden === '1') {
+          el.dataset.hidden = '0'
+          el.style.visibility = 'visible'
+        }
         const fadeOut = z < 680 ? 1 : Math.max(0, 1 - (z - 680) / 320)
         el.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`
         el.style.opacity = fadeOut.toFixed(3)
-        el.style.visibility = z >= 1010 ? 'hidden' : 'visible'
       })
 
       if (line1Ref.current) {

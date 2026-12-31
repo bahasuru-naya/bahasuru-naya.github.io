@@ -159,7 +159,7 @@ export default function ProjectsGridSection({ onSelectProject }) {
                   onClick={() => onSelectProject(proj)}
                   aria-label={`Open details for ${proj.title}`}
                 >
-                  <img src={proj.image} alt={proj.title} loading="eager" decoding="async" />
+                  <img src={proj.image} alt={proj.title} loading="lazy" decoding="async" />
                   <div className="op__overlay" aria-hidden="true">
                     <div className="op__overlay-top">
                       <span className="op__pill">{proj.badge || proj.type}</span>

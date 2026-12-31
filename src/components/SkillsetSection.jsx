@@ -32,21 +32,6 @@ export default function SkillsetSection() {
         onRefresh: updateGlow,
       })
       updateGlow()
-
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.querySelectorAll('.stack-card'), {
-          opacity: 0,
-          y: 28,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 85%',
-            once: true,
-          },
-        })
-      }
     }, section)
 
     return () => ctx.revert()
@@ -148,7 +133,7 @@ export default function SkillsetSection() {
 
         <div className="expertise-grid">
           {expertiseAreas.map((area) => (
-            <article key={area.code} className="expertise-card reveal-up">
+            <article key={area.code} className="expertise-card">
               <span className="expertise-card__num">{area.code}</span>
               <h4 className="expertise-card__title">{area.title}</h4>
               <p className="expertise-card__desc">{area.description}</p>

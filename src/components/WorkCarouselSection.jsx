@@ -131,7 +131,7 @@ export default function WorkCarouselSection({ onSelectProject }) {
                     aria-label={`${project.title} — ${project.description}`}
                   >
                     <div className="card__media">
-                      <img src={project.image} alt={project.title} loading="eager" decoding="async" />
+                      <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
                     </div>
                     <div className="card__info" aria-hidden="true">
                       <span className="card__glow card__glow--1" />

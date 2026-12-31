@@ -26,7 +26,7 @@ export default function Preloader({ onComplete }) {
     let assetsDone = false
     let windowLoaded = document.readyState === 'complete'
     const start = performance.now()
-    const minDuration = 850
+    const minDuration = 520
 
     const tryMarkReady = () => {
       if (windowLoaded && assetsDone) pageReady = true
@@ -52,7 +52,7 @@ export default function Preloader({ onComplete }) {
     // Fallback ceiling so slow external CDNs never stall preloader
     const safetyTimer = window.setTimeout(() => {
       pageReady = true
-    }, 2400)
+    }, 1500)
 
     const tick = (now) => {
       const elapsed = now - start
@@ -78,8 +78,8 @@ export default function Preloader({ onComplete }) {
             ScrollTrigger.refresh()
             setDone(true)
             onComplete?.()
-          }, 680)
-        }, 200)
+          }, 480)
+        }, 80)
         return
       }
 

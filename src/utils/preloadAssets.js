@@ -9,7 +9,7 @@ const STATIC_IMAGES = [
   '/image/quick_facts.jpg',
 ]
 
-let started = false
+let backgroundStarted = false
 let criticalPromise = null
 
 function preloadImage(src) {
@@ -28,6 +28,16 @@ function preloadImage(src) {
     img.src = src
     if (img.complete) done()
   })
+}
+
+function warmInBatches(urls, concurrency = 4) {
+  let cursor = 0
+  const next = () => {
+    if (cursor >= urls.length) return Promise.resolve()
+    const url = urls[cursor++]
+    return preloadImage(url).then(next)
+  }
+  return Promise.all(Array.from({ length: Math.min(concurrency, urls.length) }, next))
 }
 
 export function warmAllPortfolioAssets() {
@@ -63,12 +73,16 @@ export function warmAllPortfolioAssets() {
     ...[...criticalImages].map(preloadImage),
   ])
 
-  if (!started) {
-    started = true
-    // Warm remaining project gallery images immediately after critical batch queues
-    Promise.resolve().then(() => {
-      remainingImages.forEach((src) => {
-        preloadImage(src)
+  if (!backgroundStarted) {
+    backgroundStarted = true
+    criticalPromise.then(() => {
+      const schedule =
+        typeof window !== 'undefined' && 'requestIdleCallback' in window
+          ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+          : (fn) => window.setTimeout(fn, 180)
+      schedule(() => {
+        import('../components/Lanyard').catch(() => {})
+        warmInBatches(remainingImages, 4)
       })
     })
   }

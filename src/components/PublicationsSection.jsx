@@ -25,7 +25,7 @@ export default function PublicationsSection() {
 
       <ol className="publications__list">
         {publicationsData.items.map((publication, index) => (
-          <li key={publication.doi} className="publication reveal-up">
+          <li key={publication.doi} className="publication">
             <div className="publication__year" aria-label={`Published ${publication.year}`}>
               <span>{String(index + 1).padStart(2, '0')}</span>
               <strong>{publication.year}</strong>

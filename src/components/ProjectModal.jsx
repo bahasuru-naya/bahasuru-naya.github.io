@@ -138,7 +138,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         <div className="opm__media">
           <div className="opm__track">
             <div className="opm__slide">
-              <img src={project.image} alt={project.title} />
+              <img src={project.image} alt={project.title} decoding="async" />
             </div>
           </div>
 

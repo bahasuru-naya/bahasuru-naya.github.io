@@ -4,7 +4,19 @@ import { profile } from '../data/portfolio'
 
 export default function HeroSection({ onNavigate }) {
   const artRef = useRef(null)
+  const tiltRafRef = useRef(0)
   const [roleIdx, setRoleIdx] = useState(0)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 809.98 : false,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 809.98px)')
+    const sync = () => setIsMobile(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -13,20 +25,26 @@ export default function HeroSection({ onNavigate }) {
     return () => clearInterval(timer)
   }, [])
 
+  useEffect(() => () => cancelAnimationFrame(tiltRafRef.current), [])
+
   const handlePointerMove = (e) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (isMobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const el = artRef.current
     if (!el) return
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
-    el.style.setProperty('--tilt-x', `${(-ny * 10).toFixed(2)}deg`)
-    el.style.setProperty('--tilt-y', `${(nx * 12).toFixed(2)}deg`)
-    el.style.setProperty('--shift-x', `${(nx * 14).toFixed(1)}px`)
-    el.style.setProperty('--shift-y', `${(ny * 14).toFixed(1)}px`)
+    cancelAnimationFrame(tiltRafRef.current)
+    tiltRafRef.current = requestAnimationFrame(() => {
+      el.style.setProperty('--tilt-x', `${(-ny * 10).toFixed(2)}deg`)
+      el.style.setProperty('--tilt-y', `${(nx * 12).toFixed(2)}deg`)
+      el.style.setProperty('--shift-x', `${(nx * 14).toFixed(1)}px`)
+      el.style.setProperty('--shift-y', `${(ny * 14).toFixed(1)}px`)
+    })
   }
 
   const handlePointerLeave = () => {
+    cancelAnimationFrame(tiltRafRef.current)
     const el = artRef.current
     if (!el) return
     el.style.setProperty('--tilt-x', '0deg')
@@ -48,9 +66,9 @@ export default function HeroSection({ onNavigate }) {
             color="#3b82f6"
             speed={0.2}
             amplitude={0.3}
-            detail={4}
+            detail={isMobile ? 2 : 3}
             thickness={1}
-            interactive
+            interactive={!isMobile}
             frequencyX={3}
             frequencyY={3}
             depth={1}
@@ -61,6 +79,7 @@ export default function HeroSection({ onNavigate }) {
             tilt={1}
             intro
             lightMode={false}
+            maxDevicePixelRatio={isMobile ? 1.25 : 1.5}
           />
         </div>
         <div className="hero__chrome-veil" />

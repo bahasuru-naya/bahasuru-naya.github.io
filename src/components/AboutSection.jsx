@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lanyard from './Lanyard'
 import { profile, qualificationTabs, statsData } from '../data/portfolio'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const QUAL_KEYS = Object.keys(qualificationTabs)
+const Lanyard = lazy(() => import('./Lanyard'))
 
 export default function AboutSection({ onNavigate }) {
   const sectionRef = useRef(null)
@@ -78,17 +78,11 @@ export default function AboutSection({ onNavigate }) {
       mm.add('(min-width: 1200px)', () => {
         const updateDesktopParallax = () => {
           const section = sectionRef.current
-          const head = headRef.current
-          const copy = copyRef.current
           const photo = photoRef.current
-          if (!section || !head || !copy || !photo) return
+          if (!section || !photo) return
 
           const top = -section.getBoundingClientRect().top
-          const textY = Math.max(-28, Math.min(24, -18 - 0.015 * top))
-          const photoY = Math.max(-12, Math.min(42, 16 + 0.06 * top))
-
-          head.style.transform = `translate3d(0, ${textY.toFixed(2)}px, 0)`
-          copy.style.transform = `translate3d(0, ${textY.toFixed(2)}px, 0)`
+          const photoY = Math.max(-14, Math.min(28, 8 + 0.035 * top))
           photo.style.transform = `translate3d(0, ${photoY.toFixed(2)}px, 0)`
         }
 
@@ -104,9 +98,7 @@ export default function AboutSection({ onNavigate }) {
         updateDesktopParallax()
 
         return () => {
-          ;[headRef.current, copyRef.current, photoRef.current].forEach((el) => {
-            if (el) el.style.transform = ''
-          })
+          if (photoRef.current) photoRef.current.style.transform = ''
         }
       })
 
@@ -130,28 +122,29 @@ export default function AboutSection({ onNavigate }) {
 
         <div className="about__body">
           <div ref={photoRef} className="about__photo" aria-hidden="true">
-            <Lanyard
-              frontImage="/assets/myid1.png"
-              backImage="/assets/myid2.png"
-              imageFit="cover"
-              cardColor="#101624"
-              orientation="portrait"
-              finish="glossy"
-              cornerRadius={0.3}
-              size={0.68}
-              anchor="center"
-              strapLength={0.5}
-              strapColor="#101624"
-              strapWidth={0.65}
-              metal="silver"
-              gravity={1}
-              damping={0.58}
-              elasticity={0.45}
-              breeze={0.24}
-              interactive
-              intro
-            />
-            <span className="about__photo-hint">3D Physics Pass · Drag or Click to Flip</span>
+            <Suspense fallback={<div className="lanyard-loading" aria-hidden="true" />}>
+              <Lanyard
+                frontImage="/assets/myid1.png"
+                backImage="/assets/myid2.png"
+                imageFit="cover"
+                cardColor="#101624"
+                orientation="portrait"
+                finish="glossy"
+                cornerRadius={0.3}
+                size={0.68}
+                anchor="center"
+                strapLength={0.5}
+                strapColor="#101624"
+                strapWidth={0.65}
+                metal="silver"
+                gravity={1}
+                damping={0.58}
+                elasticity={0.45}
+                breeze={0.24}
+                interactive
+                intro
+              />
+            </Suspense>
           </div>
 
           <div ref={copyRef} className="about__copy">
@@ -229,7 +222,7 @@ export default function AboutSection({ onNavigate }) {
 
       {/* Animated Stats + Interactive Qualifications Tabs */}
       <div className="about-qual">
-        <div ref={statsWrapRef} className="about-stats reveal-up">
+        <div ref={statsWrapRef} className="about-stats">
           {statsData.map((stat, idx) => (
             <div key={stat.label} className="about-stat">
               <span

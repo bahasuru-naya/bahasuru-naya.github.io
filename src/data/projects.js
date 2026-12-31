@@ -2,7 +2,7 @@ export const allProjects = [
   {
     id: 1,
     title: "Advanced Audio Denoising System with CNN",
-    image: "image/audio_denoising.png",
+    image: "/image/audio_denoising.png",
     category: ["ai", "desktop"],
     badge: "Featured",
     description: "Deep learning-powered audio denoising using U-Net architecture with ResNet101 backbone for real-time voice enhancement.",
@@ -30,7 +30,7 @@ export const allProjects = [
   {
     id: 2,
     title: "Sinhala Chatbot for Sri Lanka Department of Pensions",
-    image: "image/sinhalachatbot.png",
+    image: "/image/sinhalachatbot.png",
     category: ["ai"],
     description: "RAG-based AI chatbot providing context-aware responses to Sinhala queries about pension services.",
     type: "Individual Project",
@@ -55,7 +55,7 @@ export const allProjects = [
   {
     id: 3,
     title: "Face Recognition Attendance System",
-    image: "image/attendance_system.png",
+    image: "/image/attendance_system.png",
     category: ["ai", "desktop"],
     description: "AI-powered attendance tracking using VGG16 and MediaPipe for accurate real-time face recognition.",
     type: "Individual Project",
@@ -80,7 +80,7 @@ export const allProjects = [
   {
     id: 4,
     title: "Swarm Logistics Simulator - Multi-Agent RL",
-    image: "image/swarm_logistics.png",
+    image: "/image/swarm_logistics.png",
     category: ["ai"],
     description: "Multi-agent reinforcement learning system with 5 robots learning to coordinate warehouse operations.",
     type: "Individual Project",
@@ -105,7 +105,7 @@ export const allProjects = [
   {
     id: 5,
     title: "SQL Learning Assistant Chatbot",
-    image: "image/SQL Learning Assistant Chatbot.png",
+    image: "/image/SQL Learning Assistant Chatbot.png",
     category: ["web", "ai"],
     description: "Rasa-based chatbot translating natural language to SQL queries with voice interaction and 90% accuracy.",
     type: "Individual Project",
@@ -131,7 +131,7 @@ export const allProjects = [
   {
     id: 6,
     title: "SmartCV AI - AI Resume Screening",
-    image: "image/smartcv_ai.png",
+    image: "/image/smartcv_ai.png",
     category: ["web", "ai"],
     description: "AI-powered resume evaluation tool analyzing resumes against job descriptions with Google Gemini integration.",
     type: "Individual Project",
@@ -156,7 +156,7 @@ export const allProjects = [
   {
     id: 7,
     title: "Lumi – 3D AI Mental Health Companion",
-    image: "image/lumi.png",
+    image: "/image/lumi.png",
     category: ["web", "ai"],
     description: "3D AI companion providing emotional support with Babylon.js avatar, voice interaction, and empathetic responses.",
     type: "Individual Project",
@@ -182,7 +182,7 @@ export const allProjects = [
   {
     id: 8,
     title: "Sinhala Colonial History Answer Evaluator",
-    image: "image/Sinhala Colonial History Answer Evaluator.png",
+    image: "/image/Sinhala Colonial History Answer Evaluator.png",
     category: ["web", "ai"],
     description: "AI-powered educational tool for automated grading of Sinhala answers on colonial history using RAG and formal ontologies.",
     type: "Individual Project",
@@ -208,7 +208,7 @@ export const allProjects = [
   {
     id: 9,
     title: "Fire Detection IoT with TinyML",
-    image: "image/firedetect.png",
+    image: "/image/firedetect.png",
     category: ["iot", "ai"],
     badge: "Group Project",
     description: "IoT fire detection system with 96.49% accuracy on NodeMCU ESP32 using custom dataset and TFLite.",
@@ -235,7 +235,7 @@ export const allProjects = [
   {
     id: 10,
     title: "Line Following Robot",
-    image: "image/line_follow.jpeg",
+    image: "/image/line_follow.jpeg",
     category: ["iot"],
     description: "Autonomous robot tracking lines using IR sensors, Arduino, and motor drivers with PID-like control logic.",
     type: "Individual Project",
@@ -260,7 +260,7 @@ export const allProjects = [
   {
     id: 11,
     title: "Text Encryption Software",
-    image: "image/text_encrypt.png",
+    image: "/image/text_encrypt.png",
     category: ["desktop"],
     description: "Robust text encryption application using AES algorithm with secure interface built in Java.",
     type: "Individual Project",
@@ -283,7 +283,7 @@ export const allProjects = [
   {
     id: 12,
     title: "Smart Elevator System",
-    image: "image/smart_elevator.jpg",
+    image: "/image/smart_elevator.jpg",
     category: ["iot"],
     badge: "Group Project",
     description: "IoT-based smart elevator system with energy management and mobile app control using Arduino.",
@@ -309,7 +309,7 @@ export const allProjects = [
   {
     id: 13,
     title: "DIY Gaming Steering Wheel",
-    image: "image/steering_wheel.png",
+    image: "/image/steering_wheel.png",
     category: ["iot"],
     description: "Custom DIY gaming steering wheel using rotary encoder, Arduino Uno, and interrupt-driven programming.",
     type: "Individual Project",
@@ -334,7 +334,7 @@ export const allProjects = [
   {
     id: 14,
     title: "Beatflare – Modern Music Player",
-    image: "image/beatflare.png",
+    image: "/image/beatflare.png",
     category: ["web"],
     description: "Modern music player website with audio visualization, equalizer, themes, and responsive design.",
     type: "Individual Project",
@@ -361,7 +361,7 @@ export const allProjects = [
   {
     id: 15,
     title: "To-Do List Android App",
-    image: "image/todoapp.png",
+    image: "/image/todoapp.png",
     category: ["mobile"],
     description: "Modern Kotlin Android app with Jetpack Compose, Firebase sync, offline support, and real-time search.",
     type: "Individual Project",
@@ -387,7 +387,7 @@ export const allProjects = [
   {
     id: 16,
     title: "Media Sharing Platform",
-    image: "image/Media Sharing Platform.png",
+    image: "/image/Media Sharing Platform.png",
     category: ["web"],
     badge: "Group Project",
     description: "Event-driven distributed system for media upload with AWS Lambda asynchronous processing.",
@@ -414,7 +414,7 @@ export const allProjects = [
   {
     id: 17,
     title: "Computer Store Management System with AI",
-    image: "image/computer_shop_chatbot.png",
+    image: "/image/computer_shop_chatbot.png",
     category: ["web", "ai"],
     badge: "Group Project",
     description: "Full inventory management system with Rasa-based AI chatbot for RK Computers customer service.",
@@ -441,7 +441,7 @@ export const allProjects = [
   {
     id: 18,
     title: "Text to MP3 Converter",
-    image: "image/text_to_mp3.png",
+    image: "/image/text_to_mp3.png",
     category: ["web"],
     description: "Node.js web app converting text to MP3 audio with in-browser player and dark theme.",
     type: "Individual Project",
@@ -467,7 +467,7 @@ export const allProjects = [
   {
     id: 19,
     title: "Finance Tracker",
-    image: "image/finance_tracker.png",
+    image: "/image/finance_tracker.png",
     category: ["desktop"],
     badge: "Group Project",
     description: "Java Swing personal finance app with MySQL, AES encryption, and JFreeChart visualization.",
@@ -494,7 +494,7 @@ export const allProjects = [
   {
     id: 20,
     title: "Inventory Management System",
-    image: "image/inventory_management.png",
+    image: "/image/inventory_management.png",
     category: ["web"],
     badge: "Group Project",
     description: "Full-stack web application with real-time updates, analytics dashboard, and modern responsive UI.",
@@ -521,7 +521,7 @@ export const allProjects = [
   {
     id: 21,
     title: "Introvert vs Extrovert Personality Predictor",
-    image: "image/Personality Predictor.png",
+    image: "/image/Personality Predictor.png",
     category: ["web", "ai"],
     description: "Machine learning powered system predicting introvert vs extrovert personality based on behavioral features.",
     type: "Individual Project",
@@ -546,7 +546,7 @@ export const allProjects = [
   {
     id: 22,
     title: "OmniMark - Smart Bookmark Manager",
-    image: "image/smart_bookmark.png",
+    image: "/image/smart_bookmark.png",
     category: ["web", "ai"],
     description: "Premium glassmorphism bookmark manager with smart AI auto-tagging, analytics, and bookmark import support.",
     type: "Individual Project",
@@ -573,7 +573,7 @@ export const allProjects = [
   {
     id: 23,
     title: "LED Collage Studio",
-    image: "image/LED_COLLAGE.png",
+    image: "/image/LED_COLLAGE.png",
     category: ["web"],
     description: "Premium web-based LED collage design studio for building animated light art, text overlays, custom shapes, and glassmorphism layouts.",
     type: "Individual Project",
@@ -600,7 +600,7 @@ export const allProjects = [
   {
     id: 24,
     title: "NotePilot — Agentic AI Knowledge System",
-    image: "image/notepilot.jpg",
+    image: "/image/notepilot.jpg",
     category: ["ai", "web"],
     badge: "Agentic AI",
     description: "Agentic AI-powered knowledge base with LangGraph orchestration, pgvector hybrid search, flashcards, and web research.",
@@ -625,7 +625,7 @@ export const allProjects = [
   {
     id: 25,
     title: "LankaAlpha AI — CSE Quantitative Intelligence",
-    image: "image/cse_lankaalpha.jpg",
+    image: "/image/cse_lankaalpha.jpg",
     category: ["ai", "web"],
     badge: "Quant ML",
     description: "End-to-end Colombo Stock Exchange quant pipeline with 25+ alpha factors, LightGBM + TreeSHAP, and TimescaleDB.",
@@ -649,7 +649,7 @@ export const allProjects = [
   {
     id: 26,
     title: "3D BLE Motion Capture — 5-Node ESP32 IMU",
-    image: "image/mocap_3d.jpg",
+    image: "/image/mocap_3d.jpg",
     category: ["ai", "iot"],
     badge: "5x ESP32 BLE",
     description: "Synchronized 5-node BLE ESP32 + BMI160 IMU capture and webcam MediaPipe pipeline predicting 3D human body pose.",
@@ -672,7 +672,7 @@ export const allProjects = [
   {
     id: 27,
     title: "BOC Medallion Data Pipeline Prototype",
-    image: "image/boc_lakehouse.jpg",
+    image: "/image/boc_lakehouse.jpg",
     category: ["web", "ai"],
     badge: "Data Eng",
     description: "Synthetic banking simulator and Dockerized Medallion data platform with Keycloak OAuth, Trino, and Kafka UI.",
@@ -695,7 +695,7 @@ export const allProjects = [
   {
     id: 28,
     title: "VacBot — Autonomous ESP32-S3 Vacuum Robot",
-    image: "image/vacbot_esp32.jpg",
+    image: "/image/vacbot_esp32.jpg",
     category: ["iot", "web"],
     badge: "Live Demo",
     description: "Open-source ESP32-S3 autonomous vacuum robot paired with a React MQTT Mission Control telemetry dashboard.",
@@ -718,7 +718,7 @@ export const allProjects = [
   {
     id: 29,
     title: "Concurrent E-Commerce Checkout Engine",
-    image: "image/ecommerce_java.jpg",
+    image: "/image/ecommerce_java.jpg",
     category: ["desktop"],
     badge: "Multithreaded",
     description: "Thread-safe concurrent Java checkout simulation using executor thread pools, inventory locks, and high-load queues.",
@@ -740,7 +740,7 @@ export const allProjects = [
   {
     id: 30,
     title: "KDU Library Assistant Chatbot",
-    image: "image/kdu_library.jpg",
+    image: "/image/kdu_library.jpg",
     category: ["ai", "web"],
     badge: "Rasa NLU",
     description: "Rasa NLP & MongoDB conversational assistant helping KDU students search catalog holdings and library policies.",
