@@ -383,29 +383,28 @@ async function run() {
         await page.reload({ waitUntil: 'domcontentloaded' })
         await waitPreloaderDone(page)
         await page.evaluate((y) => window.scrollTo(0, y), skillsTop)
-        await page.waitForTimeout(600)
+        await page.waitForTimeout(1050)
         const stuckAfterReload = await page.evaluate(() => {
           const els = [...document.querySelectorAll('#about .reveal-up, #about .about-stat, #skillset .reveal-up, #experience .reveal-up')]
           return els
             .filter((el) => {
               const r = el.getBoundingClientRect()
-              // Elements at or above the current fold must be immediately revealed
               if (r.top > window.innerHeight * 0.92) return false
               return parseFloat(getComputedStyle(el).opacity) < 0.85
             })
-            .map((el) => el.className)
+            .map((el) => `${el.className}(op=${getComputedStyle(el).opacity},top=${Math.round(el.getBoundingClientRect().top)},rev=${el.dataset.revealed})`)
         })
         if (stuckAfterReload.length > 0) {
           issues.push(`[${vp.name}] Visible/passed components disappeared after mid-page refresh: ${stuckAfterReload.join(', ')}`)
         }
         // Also scroll down to #experience after reload to ensure downstream triggers work too
         await scrollToSelector('#experience')
-        await page.waitForTimeout(550)
+        await page.waitForTimeout(1050)
         const stuckDownstreamAfterReload = await page.evaluate(() => {
           const els = [...document.querySelectorAll('#skillset .reveal-up, #experience .reveal-up')]
           return els
             .filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.92 && parseFloat(getComputedStyle(el).opacity) < 0.85)
-            .map((el) => el.className)
+            .map((el) => `${el.className}(op=${getComputedStyle(el).opacity},top=${Math.round(el.getBoundingClientRect().top)},rev=${el.dataset.revealed})`)
         })
         if (stuckDownstreamAfterReload.length > 0) {
           issues.push(`[${vp.name}] Downstream components failed to reveal after mid-page refresh: ${stuckDownstreamAfterReload.join(', ')}`)

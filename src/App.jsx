@@ -114,15 +114,22 @@ export default function App() {
         ScrollTrigger.batch(revealTargets, {
           start: 'top 95%',
           once: true,
-          onEnter: (batch) => revealBatch(batch),
-          onEnterBack: (batch) => revealBatch(batch),
+          onEnter: (batch) => {
+            const passed = batch.filter((el) => el.getBoundingClientRect().bottom < 0)
+            const inView = batch.filter((el) => el.getBoundingClientRect().bottom >= 0)
+            if (passed.length) revealBatch(passed, true)
+            if (inView.length) revealBatch(inView, false)
+          },
+          onEnterBack: (batch) => revealBatch(batch, true),
         })
       }
 
       const cardSelector = '.publication, .about-stat'
       const cardTargets = gsap.utils.toArray(cardSelector)
       const cardBatchReveal = (batch, immediate = false) => {
-        const pending = batch.filter((el) => el.dataset.revealed !== '1')
+        const pending = immediate
+          ? batch.filter((el) => el.dataset.revealed !== '1' || parseFloat(getComputedStyle(el).opacity) < 0.99)
+          : batch.filter((el) => el.dataset.revealed !== '1')
         if (!pending.length) return
         pending.forEach((el) => {
           el.dataset.revealed = '1'
@@ -138,9 +145,9 @@ export default function App() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.48,
+            duration: 0.45,
             ease: 'power3.out',
-            stagger: 0.05,
+            stagger: 0.04,
             clearProps: 'transform,opacity',
           },
         )
@@ -149,8 +156,13 @@ export default function App() {
       ScrollTrigger.batch(cardSelector, {
         start: 'top 95%',
         once: true,
-        onEnter: (batch) => cardBatchReveal(batch),
-        onEnterBack: (batch) => cardBatchReveal(batch),
+        onEnter: (batch) => {
+          const passed = batch.filter((el) => el.getBoundingClientRect().bottom < 0)
+          const inView = batch.filter((el) => el.getBoundingClientRect().bottom >= 0)
+          if (passed.length) cardBatchReveal(passed, true)
+          if (inView.length) cardBatchReveal(inView, false)
+        },
+        onEnterBack: (batch) => cardBatchReveal(batch, true),
       })
 
       const blurGroups = gsap.utils.toArray('[data-blur-group]')
@@ -173,9 +185,9 @@ export default function App() {
           opacity: 1,
           filter: 'blur(0px)',
           y: 0,
-          duration: 0.56,
+          duration: 0.5,
           ease: 'power3.out',
-          stagger: 0.05,
+          stagger: 0.04,
           onComplete: () => {
             group.dataset.revealed = '1'
             group.dataset.revealing = '0'
@@ -192,8 +204,8 @@ export default function App() {
           trigger: group,
           start: 'top 95%',
           once: true,
-          onEnter: () => revealBlurGroup(group),
-          onEnterBack: () => revealBlurGroup(group),
+          onEnter: () => revealBlurGroup(group, group.getBoundingClientRect().bottom < 0),
+          onEnterBack: () => revealBlurGroup(group, true),
         })
       })
 
@@ -257,11 +269,15 @@ export default function App() {
         const passedReveal = []
         const inViewReveal = []
         revealTargets.forEach((el) => {
-          if (el.dataset.revealed === '1') return
           const r = el.getBoundingClientRect()
           if (r.height === 0 && r.width === 0) return
-          if (r.bottom < 0) passedReveal.push(el)
-          else if (r.top <= threshold && el.dataset.revealing !== '1') inViewReveal.push(el)
+          if (r.bottom < 0) {
+            if (el.dataset.revealed !== '1' || parseFloat(getComputedStyle(el).opacity) < 0.99) {
+              passedReveal.push(el)
+            }
+          } else if (el.dataset.revealed !== '1' && el.dataset.revealing !== '1' && r.top <= threshold) {
+            inViewReveal.push(el)
+          }
         })
         if (passedReveal.length) revealBatch(passedReveal, true)
         if (inViewReveal.length) revealBatch(inViewReveal, false)
@@ -269,21 +285,27 @@ export default function App() {
         const passedCards = []
         const inViewCards = []
         cardTargets.forEach((el) => {
-          if (el.dataset.revealed === '1') return
           const r = el.getBoundingClientRect()
           if (r.height === 0 && r.width === 0) return
-          if (r.bottom < 0) passedCards.push(el)
-          else if (r.top <= threshold) inViewCards.push(el)
+          if (r.bottom < 0) {
+            if (parseFloat(getComputedStyle(el).opacity) < 0.99) passedCards.push(el)
+          } else if (el.dataset.revealed !== '1' && r.top <= threshold) {
+            inViewCards.push(el)
+          }
         })
         if (passedCards.length) cardBatchReveal(passedCards, true)
         if (inViewCards.length) cardBatchReveal(inViewCards, false)
 
         blurGroups.forEach((group) => {
-          if (group.dataset.revealed === '1') return
           const r = group.getBoundingClientRect()
           if (r.height === 0 && r.width === 0) return
-          if (r.bottom < 0) revealBlurGroup(group, true)
-          else if (r.top <= threshold && group.dataset.revealing !== '1') revealBlurGroup(group, false)
+          if (r.bottom < 0) {
+            if (group.dataset.revealed !== '1' || group.dataset.revealing === '1') {
+              revealBlurGroup(group, true)
+            }
+          } else if (group.dataset.revealed !== '1' && group.dataset.revealing !== '1' && r.top <= threshold) {
+            revealBlurGroup(group, false)
+          }
         })
 
         scrambleNodes.forEach((el) => {
