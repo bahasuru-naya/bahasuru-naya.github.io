@@ -60,6 +60,7 @@ const TechText = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  paused = false,
   className = '',
   style
 }) => {
@@ -95,7 +96,8 @@ const TechText = ({
       clickKick,
       intro,
       introDuration,
-      guides
+      guides,
+      paused
     };
     wakeRef.current();
   });
@@ -684,12 +686,12 @@ const TechText = ({
     const tick = now => {
       raf = 0;
       const s = settingsRef.current;
-      if (!s) return;
+      if (!s || s.paused) return;
       if (sizeDirty) {
         sizeDirty = false;
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const pixelWidth = Math.round(width * dpr);
         const pixelHeight = Math.round(height * dpr);
         if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
@@ -879,11 +881,11 @@ const TechText = ({
         (guideAlpha > 0.005 && guideAlpha < 0.995) ||
         Math.abs(presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0)) > 0.002 ||
         (frame.alpha > 0.01 && frame.alpha < 0.99);
-      if ((active || settling) && visible && alive) raf = requestAnimationFrame(tick);
+      if ((active || settling) && visible && alive && !s.paused) raf = requestAnimationFrame(tick);
     };
 
     const wake = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || settingsRef.current?.paused) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };

@@ -11,7 +11,6 @@ export default function SkillsetSection() {
   const [activeSkill, setActiveSkill] = useState(SKILL_KEYS[0])
   const sectionRef = useRef(null)
   const glowRef = useRef(null)
-  const cardsRef = useRef(null)
 
   useEffect(() => {
     const glow = glowRef.current
@@ -131,7 +130,7 @@ export default function SkillsetSection() {
           <h3 className="expertise-band__title">Core Engineering Pillars</h3>
         </div>
 
-        <div className="expertise-grid">
+        <div className="expertise-grid reveal-up">
           {expertiseAreas.map((area) => (
             <article key={area.code} className="expertise-card">
               <span className="expertise-card__num">{area.code}</span>
@@ -149,7 +148,7 @@ export default function SkillsetSection() {
           <h3 className="expertise-band__title">Languages, Frameworks &amp; Tools</h3>
         </div>
 
-        <div ref={cardsRef} className="stack-grid">
+        <div className="stack-grid reveal-up">
           {skillStackGroups.map((group) => (
             <div key={group.group} className="stack-card">
               <h4 className="stack-card__title">{group.group}</h4>

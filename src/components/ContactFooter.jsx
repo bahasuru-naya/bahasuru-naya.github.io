@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ArrowUpRight from './ArrowUpRight'
 import { profile } from '../data/portfolio'
 import BnLogo from './BnLogo'
 
@@ -158,7 +159,8 @@ export default function ContactFooter() {
             </span>
           </a>
           <a className="contact__alt-email" href={`mailto:${profile.altEmail}`}>
-            Alt: {profile.altEmail} ↗
+            Alt: {profile.altEmail}
+            <ArrowUpRight size={13} />
           </a>
           <div className="contact__cta-row">
             <button
@@ -174,7 +176,8 @@ export default function ContactFooter() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download Resume / CV ↗
+              Download Resume / CV
+              <ArrowUpRight size={13} />
             </a>
           </div>
         </div>
@@ -233,7 +236,8 @@ export default function ContactFooter() {
             rel="noopener noreferrer"
             className="contact__cv"
           >
-            Resume / CV ↗
+            Resume / CV
+            <ArrowUpRight size={13} />
           </a>
         </div>
 

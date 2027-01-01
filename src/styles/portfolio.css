@@ -259,6 +259,7 @@ main {
   transform: translateY(40px);
 }
 
+.reveal-up[data-revealed="1"],
 .reveal-up.is-revealed {
   opacity: 1;
   transform: none;
@@ -271,6 +272,7 @@ main {
   transform: translateY(10px);
 }
 
+.blur-word[data-revealed="1"],
 .blur-word.is-revealed {
   opacity: 1;
   filter: none;
@@ -1156,6 +1158,9 @@ main {
   height: 100%;
   z-index: 0;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0%,
@@ -1288,6 +1293,10 @@ main {
   margin: 0;
   overflow: hidden;
   transform: translate3d(0, 85px, 0) scale(0) rotate(-43deg) rotateY(-21deg);
+}
+
+.reels__feature.is-paused .grid-motion__track {
+  animation-play-state: paused !important;
 }
 
 .reels__techtext {
@@ -1843,6 +1852,7 @@ main {
   position: sticky;
   top: 0;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .carousel__fit {
@@ -4647,93 +4657,45 @@ main {
   }
 }
 
-/* ========================
-   GRADUATION COUNTDOWN
-======================== */
-.grad-countdown {
-  margin: 24px var(--gutter) 0;
-  padding: 28px 32px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  display: flex;
-  flex-wrap: wrap;
+/* Inline Diagonal Link Arrow */
+.ui-arrow {
+  display: inline-block;
+  flex: none;
+  margin-left: 5px;
+  vertical-align: middle;
+  transition: transform 0.25s var(--ease-out);
+}
+
+a:hover > .ui-arrow,
+a:hover > span > .ui-arrow,
+button:hover > .ui-arrow,
+a:focus-visible > .ui-arrow,
+button:focus-visible > .ui-arrow {
+  transform: translate(2px, -2px);
+}
+
+.hero__cv-btn,
+.about__pill-link,
+.opm__cta span,
+.certs__verified,
+.bench-card__btn,
+.contact__alt-email,
+.contact__cv-cta,
+.contact__cv {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 5px;
 }
 
-.grad-countdown__eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-bright);
-  display: block;
-  margin-bottom: 4px;
-}
-
-.grad-countdown__title {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--ink-strong);
-}
-
-.grad-countdown__grid {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.grad-countdown__cell {
-  min-width: 78px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: rgba(11, 15, 23, 0.85);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.grad-countdown__num {
-  font-variant-numeric: tabular-nums;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--accent-bright);
-  line-height: 1.1;
-}
-
-.grad-countdown__unit {
-  font-size: 11px;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-@media (width <= 809.98px) {
-  .grad-countdown {
-    padding: 20px 18px;
-    gap: 16px;
-  }
-  .grad-countdown__title {
-    font-size: 18px;
-  }
-  .grad-countdown__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-  }
-  .grad-countdown__cell {
-    min-width: 0;
-    padding: 10px 4px;
-  }
-  .grad-countdown__num {
-    font-size: 20px;
-  }
-  .grad-countdown__unit {
-    font-size: 10px;
-  }
+.hero__cv-btn .ui-arrow,
+.about__pill-link .ui-arrow,
+.opm__cta span .ui-arrow,
+.certs__verified .ui-arrow,
+.bench-card__btn .ui-arrow,
+.contact__alt-email .ui-arrow,
+.contact__cv-cta .ui-arrow,
+.contact__cv .ui-arrow {
+  margin-left: 0;
 }
 
 /* ========================
@@ -4749,7 +4711,7 @@ main {
 ======================== */
 html.is-preloading,
 html.is-preloading body {
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* ========================

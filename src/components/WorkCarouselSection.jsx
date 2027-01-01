@@ -10,11 +10,12 @@ export default function WorkCarouselSection({ onSelectProject }) {
   const carouselRef = useRef(null)
   const spaceRef = useRef(null)
   const fitRef = useRef(null)
-  const [pillarQuality, setPillarQuality] = useState('high')
+  const [pillarQuality, setPillarQuality] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 809 ? 'medium' : 'high',
+  )
 
   useEffect(() => {
     const syncQuality = () => setPillarQuality(window.innerWidth <= 809 ? 'medium' : 'high')
-    syncQuality()
     window.addEventListener('resize', syncQuality)
     return () => window.removeEventListener('resize', syncQuality)
   }, [])
@@ -104,9 +105,9 @@ export default function WorkCarouselSection({ onSelectProject }) {
             clickPulse
             intro
             quality={pillarQuality}
-            mixBlendMode="screen"
+            mixBlendMode="normal"
             twist={0.4}
-            detail={pillarQuality === 'medium' ? 3 : 4}
+            detail={pillarQuality === 'medium' ? 2 : 3}
             flow={2}
             noiseIntensity={0.85}
             fade={0}
@@ -131,7 +132,7 @@ export default function WorkCarouselSection({ onSelectProject }) {
                     aria-label={`${project.title} — ${project.description}`}
                   >
                     <div className="card__media">
-                      <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+                      <img src={project.image} alt={project.title} loading="eager" decoding="async" />
                     </div>
                     <div className="card__info" aria-hidden="true">
                       <span className="card__glow card__glow--1" />

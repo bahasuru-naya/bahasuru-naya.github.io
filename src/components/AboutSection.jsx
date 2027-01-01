@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ArrowUpRight from './ArrowUpRight'
 import { profile, qualificationTabs, statsData } from '../data/portfolio'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -37,17 +38,20 @@ export default function AboutSection({ onNavigate }) {
     }
 
     const ctx = gsap.context(() => {
+      const updateQuoteWords = (progress) => {
+        const count = Math.round(progress * words.length)
+        wordRefs.current.forEach((el, idx) => {
+          if (el) el.style.opacity = idx < count ? '1' : '0.2'
+        })
+      }
+
       ScrollTrigger.create({
         trigger: quoteRef.current,
         start: 'top 80%',
         end: 'bottom 45%',
         scrub: true,
-        onUpdate: (self) => {
-          const count = Math.round(self.progress * words.length)
-          wordRefs.current.forEach((el, idx) => {
-            if (el) el.style.opacity = idx < count ? '1' : '0.2'
-          })
-        },
+        onUpdate: (self) => updateQuoteWords(self.progress),
+        onRefresh: (self) => updateQuoteWords(self.progress),
       })
 
       if (statsWrapRef.current) {
@@ -205,7 +209,8 @@ export default function AboutSection({ onNavigate }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub ↗
+                GitHub
+                <ArrowUpRight size={14} />
               </a>
               <a
                 className="about__pill-link about__pill-link--ghost"
@@ -213,7 +218,8 @@ export default function AboutSection({ onNavigate }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn ↗
+                LinkedIn
+                <ArrowUpRight size={14} />
               </a>
             </div>
           </div>

@@ -61,7 +61,7 @@ export default function QuickFactsSection() {
             />
           </div>
 
-          <div className="faq-list">
+          <div className="faq-list reveal-up">
             {quickFacts.map((item, idx) => {
               const isOpen = openFaq === idx
               return (

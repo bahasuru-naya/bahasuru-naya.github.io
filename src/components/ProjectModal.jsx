@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import ArrowUpRight from './ArrowUpRight'
 import { allProjects } from '../data/projects'
 
 export default function ProjectModal({ project, onClose, onSelectProject }) {
@@ -119,7 +120,10 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>GitHub Repo ↗</span>
+                <span>
+                  GitHub Repo
+                  <ArrowUpRight size={14} />
+                </span>
               </a>
             )}
             {project.demo && (
@@ -129,7 +133,10 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Live Demo ↗</span>
+                <span>
+                  Live Demo
+                  <ArrowUpRight size={14} />
+                </span>
               </a>
             )}
           </div>

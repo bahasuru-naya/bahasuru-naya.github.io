@@ -76,6 +76,7 @@ export default function Preloader({ onComplete }) {
             document.documentElement.classList.remove('is-preloading')
             window.__lenis?.start()
             ScrollTrigger.refresh()
+            window.__syncReveals?.()
             setDone(true)
             onComplete?.()
           }, 480)

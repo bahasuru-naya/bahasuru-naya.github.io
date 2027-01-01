@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import LiquidChrome from './LiquidChrome'
+import ArrowUpRight from './ArrowUpRight'
 import { profile } from '../data/portfolio'
 
 export default function HeroSection({ onNavigate }) {
@@ -137,7 +138,8 @@ export default function HeroSection({ onNavigate }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download CV ↗
+              Download CV
+              <ArrowUpRight size={13} />
             </a>
             <a
               className="hero__hire-btn"

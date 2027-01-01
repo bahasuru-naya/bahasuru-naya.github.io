@@ -42,7 +42,7 @@ void main() {
   float glow = 0.0;
   float lift = 0.0;
   float t = 0.1;
-  for (int i = 0; i < 80; i++) {
+  for (int i = 0; i < 48; i++) {
     vec3 p = origin + dir * t;
     vec3 q = p;
     q.y = p.y * uPillarHeight + uTime;
@@ -61,7 +61,7 @@ void main() {
     float bound = length(p.xz) - uPillarWidth;
     float h = max(4.0 - abs(d - bound), 0.0);
     d = max(d, bound) + h * h * 0.015625;
-    d = abs(d) * 0.15 + 0.01;
+    d = abs(d) * 0.16 + 0.012;
 
     float weight = 1.0 / d;
     glow += weight;
@@ -137,8 +137,7 @@ void main() {
     vec4 l3 = textureLod(uField, uv, 3.0);
     vec4 l4 = textureLod(uField, uv, 4.0);
     vec4 l5 = textureLod(uField, uv, 5.0);
-    vec4 l6 = textureLod(uField, uv, 6.0);
-    float halo = l3.a * 0.3 + l4.a * 0.3 + l5.a * 0.25 + l6.a * 0.15;
+    float halo = l3.a * 0.35 + l4.a * 0.4 + l5.a * 0.25;
     vec3 tint = l4.rgb + l5.rgb;
     tint /= max(max(tint.r, max(tint.g, tint.b)), 0.001);
     vec3 glow = clamp(tint * halo * uBloom * 1.1, 0.0, 1.0);
@@ -179,13 +178,15 @@ void main() {
     vec3 tinted = mix(vec3(1.0), hue, coverage * 0.94 * mask);
     vec3 ink = vec3(1.0) - pow(result, vec3(1.6)) * 0.85 * mask;
     result = mix(tinted, ink, uNeutral);
+    outColor = vec4(result, 1.0);
   } else {
     result *= mask;
+    float alpha = clamp(max(result.r, max(result.g, result.b)), 0.0, 1.0);
+    outColor = vec4(result, alpha);
   }
-  outColor = vec4(result, 1.0);
 }`;
 
-const QUALITY = { low: 0.35, medium: 0.5, high: 0.6 };
+const QUALITY = { low: 0.26, medium: 0.34, high: 0.42 };
 const INTRO_SECONDS = 2.1;
 const PULSE_LIFE = 1.4;
 const MIN_SCALE = 0.25;
@@ -507,7 +508,7 @@ const LightPillar = ({
     const resize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
       view.width = width;
       view.height = height;
       view.ratio = ratio;

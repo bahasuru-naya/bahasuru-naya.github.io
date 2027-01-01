@@ -85,10 +85,9 @@
   opacity: var(--grid-spotlight);
   background: radial-gradient(
     circle at var(--grid-pointer-x, 50%) var(--grid-pointer-y, 50%),
-    rgba(75, 156, 255, 0.18),
+    rgba(75, 156, 255, 0.14),
     transparent 34%
   );
-  mix-blend-mode: screen;
 }
 
 @keyframes gridMotionForward {

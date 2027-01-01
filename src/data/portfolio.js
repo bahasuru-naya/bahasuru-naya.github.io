@@ -33,8 +33,7 @@ export const profile = {
   github: "https://github.com/bahasuru-naya",
   linkedin: "https://www.linkedin.com/in/bahasuru-nayanakantha",
   facebook: "https://web.facebook.com/profile.php?id=100079596798071",
-  cvUrl: "https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing",
-  graduationTarget: "2027-01-01T00:00:00"
+  cvUrl: "https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing"
 };
 
 export const statsData = [

@@ -70,11 +70,24 @@ export default function App() {
 
       const revealTargets = gsap.utils
         .toArray('.reveal-up')
-        .filter((el) => !el.matches('.expertise-card, .stack-card, .publication, .about-stat, .faq-item'))
+        .filter((el) => !el.matches('.publication, .about-stat'))
 
-      const revealBatch = (batch) => {
-        const pending = batch.filter((el) => !el.classList.contains('is-revealed'))
+      const revealBatch = (batch, immediate = false) => {
+        const pending = batch.filter(
+          (el) => el.dataset.revealed !== '1' && el.dataset.revealing !== '1',
+        )
         if (!pending.length) return
+        if (immediate) {
+          pending.forEach((el) => {
+            el.dataset.revealed = '1'
+            el.dataset.revealing = '0'
+          })
+          gsap.set(pending, { opacity: 1, y: 0, clearProps: 'transform,opacity' })
+          return
+        }
+        pending.forEach((el) => {
+          el.dataset.revealing = '1'
+        })
         gsap.to(pending, {
           opacity: 1,
           y: 0,
@@ -82,7 +95,10 @@ export default function App() {
           ease: 'power3.out',
           stagger: 0.04,
           onComplete: () => {
-            pending.forEach((el) => el.classList.add('is-revealed'))
+            pending.forEach((el) => {
+              el.dataset.revealed = '1'
+              el.dataset.revealing = '0'
+            })
             gsap.set(pending, { clearProps: 'transform,opacity' })
           },
         })
@@ -92,17 +108,23 @@ export default function App() {
         ScrollTrigger.batch(revealTargets, {
           start: 'top 92%',
           once: true,
-          onEnter: revealBatch,
-          onEnterBack: revealBatch,
+          onEnter: (batch) => revealBatch(batch),
+          onEnterBack: (batch) => revealBatch(batch),
         })
       }
 
-      const cardBatchReveal = (batch) => {
-        const pending = batch.filter((el) => !el.dataset.revealed)
+      const cardSelector = '.publication, .about-stat'
+      const cardTargets = gsap.utils.toArray(cardSelector)
+      const cardBatchReveal = (batch, immediate = false) => {
+        const pending = batch.filter((el) => el.dataset.revealed !== '1')
         if (!pending.length) return
         pending.forEach((el) => {
           el.dataset.revealed = '1'
         })
+        if (immediate) {
+          gsap.set(pending, { y: 0, opacity: 1, clearProps: 'transform,opacity' })
+          return
+        }
         gsap.fromTo(
           pending,
           { y: 24, opacity: 0 },
@@ -117,42 +139,92 @@ export default function App() {
         )
       }
 
-      ScrollTrigger.batch(
-        '.expertise-card, .stack-card, .publication, .about-stat, .faq-item',
-        {
-          start: 'top 92%',
-          once: true,
-          onEnter: cardBatchReveal,
-          onEnterBack: cardBatchReveal,
-        },
-      )
+      ScrollTrigger.batch(cardSelector, {
+        start: 'top 92%',
+        once: true,
+        onEnter: (batch) => cardBatchReveal(batch),
+        onEnterBack: (batch) => cardBatchReveal(batch),
+      })
 
-      gsap.utils.toArray('[data-blur-group]').forEach((group) => {
+      const blurGroups = gsap.utils.toArray('[data-blur-group]')
+      const revealBlurGroup = (group, immediate = false) => {
+        if (group.dataset.revealed === '1' || group.dataset.revealing === '1') return
         const words = group.querySelectorAll('.blur-word')
-        const revealBlur = () => {
-          if (group.dataset.revealed) return
+        if (immediate) {
           group.dataset.revealed = '1'
-          gsap.to(words, {
-            opacity: 1,
-            filter: 'blur(0px)',
-            y: 0,
-            duration: 0.78,
-            ease: 'power3.out',
-            stagger: 0.07,
-            onComplete: () => {
-              words.forEach((w) => w.classList.add('is-revealed'))
-              gsap.set(words, { clearProps: 'filter,transform,opacity' })
-            },
+          group.dataset.revealing = '0'
+          words.forEach((w) => {
+            w.dataset.revealed = '1'
           })
+          gsap.set(words, { opacity: 1, filter: 'blur(0px)', y: 0, clearProps: 'filter,transform,opacity' })
+          return
         }
+        group.dataset.revealing = '1'
+        gsap.to(words, {
+          opacity: 1,
+          filter: 'blur(0px)',
+          y: 0,
+          duration: 0.78,
+          ease: 'power3.out',
+          stagger: 0.07,
+          onComplete: () => {
+            group.dataset.revealed = '1'
+            group.dataset.revealing = '0'
+            words.forEach((w) => {
+              w.dataset.revealed = '1'
+            })
+            gsap.set(words, { clearProps: 'filter,transform,opacity' })
+          },
+        })
+      }
+
+      blurGroups.forEach((group) => {
         ScrollTrigger.create({
           trigger: group,
           start: 'top 90%',
           once: true,
-          onEnter: revealBlur,
-          onEnterBack: revealBlur,
+          onEnter: () => revealBlurGroup(group),
+          onEnterBack: () => revealBlurGroup(group),
         })
       })
+
+      const syncVisibleReveals = () => {
+        const threshold = window.innerHeight * 0.96
+        const passedReveal = []
+        const inViewReveal = []
+        revealTargets.forEach((el) => {
+          if (el.dataset.revealed === '1' || el.dataset.revealing === '1') return
+          const r = el.getBoundingClientRect()
+          if (r.height === 0 && r.width === 0) return
+          if (r.bottom < 0) passedReveal.push(el)
+          else if (r.top <= threshold) inViewReveal.push(el)
+        })
+        if (passedReveal.length) revealBatch(passedReveal, true)
+        if (inViewReveal.length) revealBatch(inViewReveal, false)
+
+        const passedCards = []
+        const inViewCards = []
+        cardTargets.forEach((el) => {
+          if (el.dataset.revealed === '1') return
+          const r = el.getBoundingClientRect()
+          if (r.height === 0 && r.width === 0) return
+          if (r.bottom < 0) passedCards.push(el)
+          else if (r.top <= threshold) inViewCards.push(el)
+        })
+        if (passedCards.length) cardBatchReveal(passedCards, true)
+        if (inViewCards.length) cardBatchReveal(inViewCards, false)
+
+        blurGroups.forEach((group) => {
+          if (group.dataset.revealed === '1' || group.dataset.revealing === '1') return
+          const r = group.getBoundingClientRect()
+          if (r.height === 0 && r.width === 0) return
+          if (r.bottom < 0) revealBlurGroup(group, true)
+          else if (r.top <= threshold) revealBlurGroup(group, false)
+        })
+      }
+
+      window.__syncReveals = syncVisibleReveals
+      requestAnimationFrame(syncVisibleReveals)
 
       const segmenter =
         typeof Intl !== 'undefined' && Intl.Segmenter
@@ -204,6 +276,7 @@ export default function App() {
         if (!active) return
         lenis.resize()
         ScrollTrigger.refresh()
+        window.__syncReveals?.()
       }, 160)
     }
     const ro = new ResizeObserver(refreshScroll)
@@ -212,6 +285,7 @@ export default function App() {
 
     return () => {
       active = false
+      delete window.__syncReveals
       clearTimeout(resizeTimer)
       ro.disconnect()
       scrambleRafs.forEach((id) => cancelAnimationFrame(id))

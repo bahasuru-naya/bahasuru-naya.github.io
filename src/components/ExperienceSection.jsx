@@ -1,31 +1,6 @@
-import { useEffect, useState } from 'react'
-import { journeyRows, profile } from '../data/portfolio'
-
-function getCountdownParts(targetIso) {
-  const diff = Math.max(0, new Date(targetIso).getTime() - Date.now())
-  const s = 1000
-  const m = s * 60
-  const h = m * 60
-  const d = h * 24
-  return {
-    reached: diff === 0,
-    days: String(Math.floor(diff / d)).padStart(2, '0'),
-    hours: String(Math.floor((diff % d) / h)).padStart(2, '0'),
-    minutes: String(Math.floor((diff % h) / m)).padStart(2, '0'),
-    seconds: String(Math.floor((diff % m) / s)).padStart(2, '0'),
-  }
-}
+import { journeyRows } from '../data/portfolio'
 
 export default function ExperienceSection() {
-  const [countdown, setCountdown] = useState(() => getCountdownParts(profile.graduationTarget))
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setCountdown(getCountdownParts(profile.graduationTarget))
-    }, 1000)
-    return () => clearInterval(id)
-  }, [])
-
   return (
     <section id="experience" className="xp">
       <div className="label-bar">
@@ -48,36 +23,6 @@ export default function ExperienceSection() {
           </li>
         ))}
       </ol>
-
-      <div className="grad-countdown reveal-up" aria-label="Countdown to B.Sc. Graduation 2027">
-        <div className="grad-countdown__meta">
-          <span className="grad-countdown__eyebrow">
-            {countdown.reached ? '[ Milestone · Graduating Class ]' : '[ Milestone · 2027 ]'}
-          </span>
-          <h3 className="grad-countdown__title">
-            {countdown.reached ? 'B.Sc. Computer Engineering · 2027' : 'Countdown to B.Sc. Graduation'}
-          </h3>
-        </div>
-
-        <div className="grad-countdown__grid">
-          <div className="grad-countdown__cell">
-            <span className="grad-countdown__num">{countdown.days}</span>
-            <span className="grad-countdown__unit">Days</span>
-          </div>
-          <div className="grad-countdown__cell">
-            <span className="grad-countdown__num">{countdown.hours}</span>
-            <span className="grad-countdown__unit">Hours</span>
-          </div>
-          <div className="grad-countdown__cell">
-            <span className="grad-countdown__num">{countdown.minutes}</span>
-            <span className="grad-countdown__unit">Minutes</span>
-          </div>
-          <div className="grad-countdown__cell">
-            <span className="grad-countdown__num">{countdown.seconds}</span>
-            <span className="grad-countdown__unit">Seconds</span>
-          </div>
-        </div>
-      </div>
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ArrowUpRight from './ArrowUpRight'
 import { allProjects } from '../data/projects'
 import { technicalBenchmarks } from '../data/portfolio'
 
@@ -216,7 +217,8 @@ export default function BenchmarksSection({ onSelectProject }) {
                     tabIndex={isClone ? -1 : undefined}
                     onClick={() => openProjectById(item.projectId)}
                   >
-                    Inspect Project ↗
+                    Inspect Project
+                    <ArrowUpRight size={13} />
                   </button>
                 </li>
               )

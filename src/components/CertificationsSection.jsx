@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ArrowUpRight from './ArrowUpRight'
 import { certificationsData, profile } from '../data/portfolio'
 
 const CERT_FILTERS = ['All', 'Networking & Security', 'Hardware & IoT', 'Software & Web', 'Professional']
@@ -91,7 +92,10 @@ export default function CertificationsSection() {
           </p>
           <div className="certs__foot">
             <span className="certs__issuer">linkedin.com/in/bahasuru-nayanakantha</span>
-            <span className="certs__verified">Visit LinkedIn ↗</span>
+            <span className="certs__verified">
+              Visit LinkedIn
+              <ArrowUpRight size={13} />
+            </span>
           </div>
         </a>
       </div>
