@@ -23,6 +23,8 @@ export default function BenchmarksSection({ onSelectProject }) {
     let dragOffset = 0
     let wasDragged = false
     let pauseTimer = null
+    let sectionVisible = false
+    let targetMobileIdx = 0
 
     const isDesktop = () => window.innerWidth >= 1200
 
@@ -41,11 +43,16 @@ export default function BenchmarksSection({ onSelectProject }) {
     const scrollMobileBy = (delta) => {
       if (!viewport) return
       const step = getMobileStep()
+      const current =
+        Math.abs(targetMobileIdx * step - viewport.scrollLeft) > step * 0.45
+          ? Math.max(0, Math.min(n - 1, Math.round(viewport.scrollLeft / step)))
+          : targetMobileIdx
+      const nextIdx = ((current + delta) % n + n) % n
+      targetMobileIdx = nextIdx
+      setMobileIdx(nextIdx)
       const maxLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth)
-      let target = viewport.scrollLeft + delta * step
-      if (target < -4) target = maxLeft
-      else if (target > maxLeft + 4) target = 0
-      viewport.scrollTo({ left: Math.max(0, Math.min(maxLeft, target)), behavior: 'smooth' })
+      const targetLeft = Math.min(maxLeft, nextIdx * step)
+      viewport.scrollTo({ left: targetLeft, behavior: 'smooth' })
     }
 
     const stepBy = (delta) => {
@@ -95,6 +102,7 @@ export default function BenchmarksSection({ onSelectProject }) {
       if (!viewport || isDesktop()) return
       const step = getMobileStep()
       const idx = Math.max(0, Math.min(n - 1, Math.round(viewport.scrollLeft / step)))
+      targetMobileIdx = idx
       setMobileIdx(idx)
     }
 
@@ -118,6 +126,7 @@ export default function BenchmarksSection({ onSelectProject }) {
     applyTransform(false)
 
     let mobileTimer = null
+    let sectionObserver = null
     if (viewport && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let paused = false
       const pause = () => {
@@ -130,17 +139,25 @@ export default function BenchmarksSection({ onSelectProject }) {
           paused = false
         }, 5000)
       }
+      sectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          sectionVisible = entry.isIntersecting
+        },
+        { threshold: 0.25 },
+      )
+      sectionObserver.observe(slides)
       viewport.addEventListener('touchstart', pause, { passive: true })
       viewport.addEventListener('touchend', resume, { passive: true })
       viewport.addEventListener('pointerdown', pause, { passive: true })
       mobileTimer = window.setInterval(() => {
-        if (paused || isDesktop()) return
+        if (paused || !sectionVisible || isDesktop()) return
         scrollMobileBy(1)
       }, 6000)
 
       return () => {
         if (mobileTimer) clearInterval(mobileTimer)
         if (pauseTimer) clearTimeout(pauseTimer)
+        sectionObserver?.disconnect()
         viewport.removeEventListener('touchstart', pause)
         viewport.removeEventListener('touchend', resume)
         viewport.removeEventListener('pointerdown', pause)

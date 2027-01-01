@@ -67,7 +67,7 @@ export default function HeroSection({ onNavigate }) {
             color="#3b82f6"
             speed={0.2}
             amplitude={0.3}
-            detail={isMobile ? 2 : 3}
+            detail={2}
             thickness={1}
             interactive={!isMobile}
             frequencyX={3}
@@ -80,7 +80,7 @@ export default function HeroSection({ onNavigate }) {
             tilt={1}
             intro
             lightMode={false}
-            maxDevicePixelRatio={isMobile ? 1.25 : 1.5}
+            maxDevicePixelRatio={1.25}
           />
         </div>
         <div className="hero__chrome-veil" />

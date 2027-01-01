@@ -184,8 +184,11 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
       return () => window.removeEventListener('resize', updateScale)
     }
 
+    let lastRenderedOffset = -1
     const renderScroll = (rawOffset) => {
       const e = Math.max(0, rawOffset)
+      if (Math.abs(e - lastRenderedOffset) < 0.05) return
+      lastRenderedOffset = e
 
       reelNodes.forEach((node, idx) => {
         const el = itemRefs.current[idx]
@@ -296,7 +299,7 @@ export default function ReelsSection({ onSelectProject, onNavigate }) {
   }, [])
 
   return (
-    <section ref={sectionRef} className="reels" aria-label="Selected engineering showcase">
+    <section ref={sectionRef} id="reels" className="reels" aria-label="Selected engineering showcase">
       <div className="reels__sticky">
         <SnowflakeBackground />
 

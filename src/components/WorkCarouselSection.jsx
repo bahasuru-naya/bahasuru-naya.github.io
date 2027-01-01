@@ -11,11 +11,11 @@ export default function WorkCarouselSection({ onSelectProject }) {
   const spaceRef = useRef(null)
   const fitRef = useRef(null)
   const [pillarQuality, setPillarQuality] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth <= 809 ? 'medium' : 'high',
+    typeof window !== 'undefined' && window.innerWidth <= 809 ? 'low' : 'medium',
   )
 
   useEffect(() => {
-    const syncQuality = () => setPillarQuality(window.innerWidth <= 809 ? 'medium' : 'high')
+    const syncQuality = () => setPillarQuality(window.innerWidth <= 809 ? 'low' : 'medium')
     window.addEventListener('resize', syncQuality)
     return () => window.removeEventListener('resize', syncQuality)
   }, [])
@@ -107,7 +107,7 @@ export default function WorkCarouselSection({ onSelectProject }) {
             quality={pillarQuality}
             mixBlendMode="normal"
             twist={0.4}
-            detail={pillarQuality === 'medium' ? 2 : 3}
+            detail={2}
             flow={2}
             noiseIntensity={0.85}
             fade={0}

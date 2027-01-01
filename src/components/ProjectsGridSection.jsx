@@ -9,14 +9,24 @@ export default function ProjectsGridSection({ onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
-  const [isTwoCol, setIsTwoCol] = useState(false)
+  const [colCount, setColCount] = useState(() => {
+    if (typeof window === 'undefined') return 3
+    if (window.innerWidth <= 809.98) return 1
+    if (window.innerWidth <= 1199.98) return 2
+    return 3
+  })
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 810px) and (max-width: 1199.98px)')
-    const sync = () => setIsTwoCol(mq.matches)
+    const mqSingle = window.matchMedia('(max-width: 809.98px)')
+    const mqTwo = window.matchMedia('(min-width: 810px) and (max-width: 1199.98px)')
+    const sync = () => setColCount(mqSingle.matches ? 1 : mqTwo.matches ? 2 : 3)
     sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
+    mqSingle.addEventListener('change', sync)
+    mqTwo.addEventListener('change', sync)
+    return () => {
+      mqSingle.removeEventListener('change', sync)
+      mqTwo.removeEventListener('change', sync)
+    }
   }, [])
 
   const filtered = useMemo(() => {
@@ -38,13 +48,12 @@ export default function ProjectsGridSection({ onSelectProject }) {
   }, [activeCategory, filtered, searchQuery, showAll])
 
   const columns = useMemo(() => {
-    const colCount = isTwoCol ? 2 : 3
     const cols = Array.from({ length: colCount }, () => [])
     visible.forEach((proj, idx) => {
       cols[idx % colCount].push({ proj, globalIdx: idx })
     })
     return cols
-  }, [visible, isTwoCol])
+  }, [visible, colCount])
 
   const categoryCounts = useMemo(() => {
     const map = { all: allProjects.length }
@@ -69,7 +78,7 @@ export default function ProjectsGridSection({ onSelectProject }) {
       ScrollTrigger.refresh()
     })
     return () => cancelAnimationFrame(raf)
-  }, [activeCategory, searchQuery, showAll, isTwoCol])
+  }, [activeCategory, searchQuery, showAll, colCount])
 
   return (
     <section id="otherprojects" className="op">
@@ -109,7 +118,7 @@ export default function ProjectsGridSection({ onSelectProject }) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title, stack (YOLOv8, ESP32, React, FastAPI)..."
+                placeholder="Search title, stack (LangGraph, ESP32, React, FastAPI)..."
               />
               {searchQuery && (
                 <button

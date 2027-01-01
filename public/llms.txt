@@ -5,7 +5,7 @@
 ## Recruiter Snapshot
 - **Availability**: Open to AI/ML Engineering, Full-Stack Software Engineering, Data/Quant Engineering, and Embedded/TinyML internships, freelance contracts, and graduate roles (Colombo, Remote, or Relocation).
 - **Scale & Proof**: 36+ public GitHub repositories, 30+ shipped software/hardware systems, 32+ verified certifications, and 2 peer-reviewed publications.
-- **Contact**: bahasuru.n@gmail.com | [LinkedIn](https://www.linkedin.com/in/bahasuru-nayanakantha) | [GitHub](https://github.com/bahasuru-naya) | [Resume / CV](https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing)
+- **Website & Contact**: [Portfolio](https://bahasuru-naya.github.io/) | bahasuru.n@gmail.com | [LinkedIn](https://www.linkedin.com/in/bahasuru-nayanakantha) | [GitHub](https://github.com/bahasuru-naya) | [Resume / CV](https://drive.google.com/file/d/1pkWLeyfHztBT08SRTD-q8zyjBDC5mdgd/view?usp=sharing)
 
 ## Peer-Reviewed Publications
 - [A lightweight and explainable conversational AI framework for natural language SQL learning without large language models](https://doi.org/10.1038/s41598-026-70120-5) — *Scientific Reports* (Springer Nature, 2026), DOI: `10.1038/s41598-026-70120-5`.

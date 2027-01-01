@@ -52,11 +52,37 @@ export default function ContactFooter() {
   const [copied, setCopied] = useState(false)
 
   const handleCopyEmail = async () => {
+    let copiedOk = false
     try {
-      await navigator.clipboard.writeText(profile.email)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email)
+        copiedOk = true
+      }
+    } catch {
+      copiedOk = false
+    }
+
+    if (!copiedOk && typeof document !== 'undefined') {
+      try {
+        const helper = document.createElement('textarea')
+        helper.value = profile.email
+        helper.setAttribute('readonly', '')
+        helper.style.position = 'fixed'
+        helper.style.opacity = '0'
+        helper.style.pointerEvents = 'none'
+        document.body.appendChild(helper)
+        helper.select()
+        copiedOk = document.execCommand('copy')
+        document.body.removeChild(helper)
+      } catch {
+        copiedOk = false
+      }
+    }
+
+    if (copiedOk) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
-    } catch {
+    } else {
       window.location.href = `mailto:${profile.email}`
     }
   }

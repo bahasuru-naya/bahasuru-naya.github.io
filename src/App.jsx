@@ -53,6 +53,9 @@ export default function App() {
     window.__lenis = lenis
 
     const scrambleRafs = new Set()
+    let revealObserver = null
+    let onWindowScroll = null
+    let scrollSyncRaf = 0
 
     const ctx = gsap.context(() => {
       if (progressRef.current) {
@@ -73,11 +76,14 @@ export default function App() {
         .filter((el) => !el.matches('.publication, .about-stat'))
 
       const revealBatch = (batch, immediate = false) => {
-        const pending = batch.filter(
-          (el) => el.dataset.revealed !== '1' && el.dataset.revealing !== '1',
-        )
+        const pending = immediate
+          ? batch.filter((el) => el.dataset.revealed !== '1')
+          : batch.filter(
+              (el) => el.dataset.revealed !== '1' && el.dataset.revealing !== '1',
+            )
         if (!pending.length) return
         if (immediate) {
+          gsap.killTweensOf(pending)
           pending.forEach((el) => {
             el.dataset.revealed = '1'
             el.dataset.revealing = '0'
@@ -91,9 +97,9 @@ export default function App() {
         gsap.to(pending, {
           opacity: 1,
           y: 0,
-          duration: 0.7,
+          duration: 0.48,
           ease: 'power3.out',
-          stagger: 0.04,
+          stagger: 0.03,
           onComplete: () => {
             pending.forEach((el) => {
               el.dataset.revealed = '1'
@@ -106,7 +112,7 @@ export default function App() {
 
       if (revealTargets.length) {
         ScrollTrigger.batch(revealTargets, {
-          start: 'top 92%',
+          start: 'top 95%',
           once: true,
           onEnter: (batch) => revealBatch(batch),
           onEnterBack: (batch) => revealBatch(batch),
@@ -122,25 +128,26 @@ export default function App() {
           el.dataset.revealed = '1'
         })
         if (immediate) {
+          gsap.killTweensOf(pending)
           gsap.set(pending, { y: 0, opacity: 1, clearProps: 'transform,opacity' })
           return
         }
         gsap.fromTo(
           pending,
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.68,
+            duration: 0.48,
             ease: 'power3.out',
-            stagger: 0.07,
+            stagger: 0.05,
             clearProps: 'transform,opacity',
           },
         )
       }
 
       ScrollTrigger.batch(cardSelector, {
-        start: 'top 92%',
+        start: 'top 95%',
         once: true,
         onEnter: (batch) => cardBatchReveal(batch),
         onEnterBack: (batch) => cardBatchReveal(batch),
@@ -148,9 +155,11 @@ export default function App() {
 
       const blurGroups = gsap.utils.toArray('[data-blur-group]')
       const revealBlurGroup = (group, immediate = false) => {
-        if (group.dataset.revealed === '1' || group.dataset.revealing === '1') return
+        if (group.dataset.revealed === '1') return
+        if (!immediate && group.dataset.revealing === '1') return
         const words = group.querySelectorAll('.blur-word')
         if (immediate) {
+          gsap.killTweensOf(words)
           group.dataset.revealed = '1'
           group.dataset.revealing = '0'
           words.forEach((w) => {
@@ -164,9 +173,9 @@ export default function App() {
           opacity: 1,
           filter: 'blur(0px)',
           y: 0,
-          duration: 0.78,
+          duration: 0.56,
           ease: 'power3.out',
-          stagger: 0.07,
+          stagger: 0.05,
           onComplete: () => {
             group.dataset.revealed = '1'
             group.dataset.revealing = '0'
@@ -181,23 +190,78 @@ export default function App() {
       blurGroups.forEach((group) => {
         ScrollTrigger.create({
           trigger: group,
-          start: 'top 90%',
+          start: 'top 95%',
           once: true,
           onEnter: () => revealBlurGroup(group),
           onEnterBack: () => revealBlurGroup(group),
         })
       })
 
+      const segmenter =
+        typeof Intl !== 'undefined' && Intl.Segmenter
+          ? new Intl.Segmenter('en', { granularity: 'grapheme' })
+          : null
+
+      const scrambleNodes = [...document.querySelectorAll('[data-scramble]')]
+      scrambleNodes.forEach((el) => {
+        const original = el.dataset.origText || el.textContent || ''
+        el.dataset.origText = original
+        const chars = segmenter
+          ? Array.from(segmenter.segment(original), (s) => s.segment)
+          : [...original]
+
+        const runScramble = (immediate = false) => {
+          if (el.dataset.scrambled === '1') return
+          if (immediate) {
+            el.dataset.scrambled = '1'
+            el.textContent = original
+            return
+          }
+          el.dataset.scrambled = '1'
+          const startedAt = performance.now()
+          const duration = 140
+          const step = (now) => {
+            const progress = Math.min(1, (now - startedAt) / duration)
+            if (progress >= 1) {
+              el.textContent = original
+              return
+            }
+            const revealedCount = Math.floor(progress * chars.length)
+            el.textContent = chars
+              .map((ch, idx) => {
+                if (ch === ' ' || idx <= revealedCount) return ch
+                return /[\u0D80-\u0DFF]/.test(ch)
+                  ? ch
+                  : SCRAMBLE_CHARS[(Math.random() * 52) | 0]
+              })
+              .join('')
+            const id = requestAnimationFrame(step)
+            scrambleRafs.add(id)
+          }
+          const id = requestAnimationFrame(step)
+          scrambleRafs.add(id)
+        }
+
+        el.__runScramble = runScramble
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 95%',
+          once: true,
+          onEnter: () => runScramble(false),
+          onEnterBack: () => runScramble(true),
+        })
+      })
+
       const syncVisibleReveals = () => {
-        const threshold = window.innerHeight * 0.96
+        const threshold = window.innerHeight * 0.98
         const passedReveal = []
         const inViewReveal = []
         revealTargets.forEach((el) => {
-          if (el.dataset.revealed === '1' || el.dataset.revealing === '1') return
+          if (el.dataset.revealed === '1') return
           const r = el.getBoundingClientRect()
           if (r.height === 0 && r.width === 0) return
           if (r.bottom < 0) passedReveal.push(el)
-          else if (r.top <= threshold) inViewReveal.push(el)
+          else if (r.top <= threshold && el.dataset.revealing !== '1') inViewReveal.push(el)
         })
         if (passedReveal.length) revealBatch(passedReveal, true)
         if (inViewReveal.length) revealBatch(inViewReveal, false)
@@ -215,57 +279,58 @@ export default function App() {
         if (inViewCards.length) cardBatchReveal(inViewCards, false)
 
         blurGroups.forEach((group) => {
-          if (group.dataset.revealed === '1' || group.dataset.revealing === '1') return
+          if (group.dataset.revealed === '1') return
           const r = group.getBoundingClientRect()
           if (r.height === 0 && r.width === 0) return
           if (r.bottom < 0) revealBlurGroup(group, true)
-          else if (r.top <= threshold) revealBlurGroup(group, false)
+          else if (r.top <= threshold && group.dataset.revealing !== '1') revealBlurGroup(group, false)
+        })
+
+        scrambleNodes.forEach((el) => {
+          if (el.dataset.scrambled === '1') return
+          const r = el.getBoundingClientRect()
+          if (r.height === 0 && r.width === 0) return
+          if (r.bottom < 0) el.__runScramble?.(true)
+          else if (r.top <= threshold) el.__runScramble?.(false)
         })
       }
 
+      if (typeof IntersectionObserver !== 'undefined') {
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            const enterReveal = []
+            const enterCards = []
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              const target = entry.target
+              revealObserver?.unobserve(target)
+              if (target.matches('.publication, .about-stat')) enterCards.push(target)
+              else if (target.hasAttribute('data-blur-group')) revealBlurGroup(target, false)
+              else if (target.hasAttribute('data-scramble')) target.__runScramble?.(false)
+              else enterReveal.push(target)
+            })
+            if (enterReveal.length) revealBatch(enterReveal, false)
+            if (enterCards.length) cardBatchReveal(enterCards, false)
+          },
+          { rootMargin: '80px 0px 80px 0px' },
+        )
+        ;[...revealTargets, ...cardTargets, ...blurGroups, ...scrambleNodes].forEach((el) =>
+          revealObserver.observe(el),
+        )
+      }
+
+      onWindowScroll = () => {
+        if (scrollSyncRaf) return
+        scrollSyncRaf = requestAnimationFrame(() => {
+          scrollSyncRaf = 0
+          syncVisibleReveals()
+        })
+      }
+      window.addEventListener('scroll', onWindowScroll, { passive: true })
+      ScrollTrigger.addEventListener('refresh', syncVisibleReveals)
+
       window.__syncReveals = syncVisibleReveals
       requestAnimationFrame(syncVisibleReveals)
-
-      const segmenter =
-        typeof Intl !== 'undefined' && Intl.Segmenter
-          ? new Intl.Segmenter('en', { granularity: 'grapheme' })
-          : null
-
-      document.querySelectorAll('[data-scramble]').forEach((el) => {
-        const original = el.dataset.origText || el.textContent || ''
-        el.dataset.origText = original
-        const chars = segmenter
-          ? Array.from(segmenter.segment(original), (s) => s.segment)
-          : [...original]
-
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 92%',
-          once: true,
-          onEnter: () => {
-            let frame = 0
-            const step = () => {
-              frame++
-              el.textContent = chars
-                .map((ch, idx) => {
-                  if (ch === ' ' || idx < (frame / 22) * chars.length) return ch
-                  // Preserve Sinhala/symbol clusters rather than corrupting Indic combining marks
-                  return /[\u0D80-\u0DFF]/.test(ch)
-                    ? ch
-                    : SCRAMBLE_CHARS[(Math.random() * 52) | 0]
-                })
-                .join('')
-              if (frame < 22) {
-                const id = requestAnimationFrame(step)
-                scrambleRafs.add(id)
-              } else {
-                el.textContent = original
-              }
-            }
-            step()
-          },
-        })
-      })
     }, mainRef)
 
     let active = true
@@ -287,6 +352,9 @@ export default function App() {
       active = false
       delete window.__syncReveals
       clearTimeout(resizeTimer)
+      cancelAnimationFrame(scrollSyncRaf)
+      if (onWindowScroll) window.removeEventListener('scroll', onWindowScroll)
+      revealObserver?.disconnect()
       ro.disconnect()
       scrambleRafs.forEach((id) => cancelAnimationFrame(id))
       ctx.revert()
@@ -297,8 +365,9 @@ export default function App() {
   }, [])
 
   const handleNavigate = (hash) => {
+    const offset = hash === '#hero' ? 0 : -64
     if (window.__lenis) {
-      window.__lenis.scrollTo(hash, { offset: 0, duration: 1.4 })
+      window.__lenis.scrollTo(hash, { offset, duration: 1.25 })
     } else {
       const target = document.querySelector(hash)
       target?.scrollIntoView({ behavior: 'smooth' })

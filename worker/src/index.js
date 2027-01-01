@@ -66,7 +66,10 @@ export default {
       return new Response(null, { status: 204, headers })
     }
     if (request.method !== 'POST') {
-      return jsonResponse({ error: 'Method not allowed.' }, 405, headers)
+      return jsonResponse({ error: 'Method not allowed.' }, 405, {
+        ...headers,
+        Allow: 'POST, OPTIONS',
+      })
     }
     if (!env.GROQ_API_KEY) {
       console.error('GROQ_API_KEY is not configured.')

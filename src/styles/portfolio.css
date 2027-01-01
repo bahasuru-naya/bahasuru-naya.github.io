@@ -256,7 +256,16 @@ main {
 /* Scroll Reveal Helpers */
 .reveal-up {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(16px);
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 68px;
+}
+
+#hero {
+  scroll-margin-top: 0;
 }
 
 .reveal-up[data-revealed="1"],
@@ -1128,6 +1137,24 @@ main {
     font-size: 11px;
     max-width: 320px;
     margin-top: 4px;
+  }
+}
+
+@media (width <= 809.98px) and (height <= 750px) {
+  .hero {
+    padding: 58px var(--gutter) 12px;
+    gap: 4px;
+  }
+  .hero__still {
+    max-height: clamp(92px, 18svh, 138px);
+  }
+  .hero__badges {
+    padding: 7px 0;
+    margin: 2px 0;
+  }
+  .hero__cv-btn,
+  .hero__hire-btn {
+    height: 36px;
   }
 }
 
@@ -2482,7 +2509,7 @@ main {
     height: 38px;
   }
   .op__search input {
-    font-size: 13px;
+    font-size: 16px;
   }
   .op__grid {
     grid-template-columns: 1fr;
@@ -3666,7 +3693,7 @@ main {
 }
 
 .tm__slides {
-  width: min(1080px, 100%);
+  width: min(1140px, 100%);
   height: auto;
   margin: 0 auto;
   position: relative;
@@ -3676,8 +3703,8 @@ main {
   height: auto;
   padding-block: 8px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4% 96%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 4% 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3% 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3% 97%, transparent 100%);
 }
 
 .tm__track {
@@ -3688,7 +3715,7 @@ main {
   gap: 19px;
   width: max-content;
   margin: 0;
-  padding: 0 0 0 19px;
+  padding: 0 24px;
   list-style: none;
   display: flex;
 }
@@ -3716,9 +3743,9 @@ main {
 }
 
 .tm__text {
-  color: #999999;
-  font-size: 15.5px;
-  line-height: 22px;
+  color: #b8c7df;
+  font-size: 15px;
+  line-height: 1.52;
 }
 
 .tm__text + .tm__text {
@@ -3836,9 +3863,10 @@ main {
   }
   .tm__card {
     scroll-snap-align: start;
-    width: min(300px, calc(100vw - 56px));
-    max-width: none;
+    width: calc(100vw - 2 * var(--gutter));
+    max-width: 440px;
     padding: 20px 18px;
+    flex-shrink: 0;
   }
   .tm__card[aria-hidden="true"] {
     display: none;
@@ -4993,8 +5021,15 @@ html.is-preloading body {
     padding: 0 16px 14px;
     font-size: 13.5px;
   }
+  .bench-card__top {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
   .bench-card__metric {
-    font-size: 24px;
+    font-size: clamp(22px, 6.2vw, 26px);
+  }
+  .bench-card__unit {
+    text-align: left;
   }
   .bench-card__title {
     font-size: 16.5px;
@@ -5023,7 +5058,8 @@ html.is-preloading body {
   gap: 14px;
   height: auto;
   min-height: 360px;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  border-top: 1px solid rgba(59, 130, 246, 0.34);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
 }
 
 .bench-card:hover {
@@ -5040,11 +5076,12 @@ html.is-preloading body {
 }
 
 .bench-card__metric {
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: var(--accent-bright);
-  line-height: 1;
+  line-height: 1.05;
+  white-space: nowrap;
 }
 
 .bench-card__unit {
@@ -5165,9 +5202,9 @@ html.is-preloading body {
   flex-direction: column;
   overflow: hidden;
   color: var(--ink);
-  background:
-    linear-gradient(rgba(16, 22, 36, 0.97), rgba(11, 15, 23, 0.99)),
-    var(--chat-surface);
+  background: #0d1320;
+  background: linear-gradient(180deg, rgba(16, 22, 36, 0.99), rgba(10, 14, 22, 1));
+  backdrop-filter: blur(18px);
   border: 1px solid rgba(102, 162, 232, 0.36);
   border-radius: 0 20px 20px 0;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.58), 0 0 30px rgba(22, 119, 255, 0.1);
@@ -5593,6 +5630,10 @@ html.is-preloading body {
   .about-chat__panel {
     width: min(420px, calc(100vw - 12px));
     border-radius: 0 16px 16px 0;
+  }
+
+  .about-chat__composer input {
+    font-size: 16px;
   }
 }
 

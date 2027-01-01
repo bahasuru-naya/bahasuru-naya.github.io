@@ -418,7 +418,7 @@ export const technicalBenchmarks = [
   },
   {
     projectId: 26,
-    metric: "20 Hz 5-IMU",
+    metric: "5‑IMU · 20Hz",
     unit: "BLE + MediaPipe Pose",
     title: "Multi-Node ESP32 3D Motion Capture",
     summary:
